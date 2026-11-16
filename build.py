@@ -8,6 +8,7 @@
 The page is src/page.html with src/styles.css and the JavaScript files below dropped in.
 Order matters: later files use names defined by earlier ones, and boot() runs last.
 """
+import json
 import os
 import re
 import sys
@@ -31,7 +32,10 @@ JS_FILES = [
     "ks3_bio.js",   # KS3 Biology levels
     "ks3_spa.js",   # KS3 Spanish levels
     "fun.js",       # hats, trails, drag, Vault Game, gifts, friends, admin coin/look tools
+    "i18n.js",      # English / Russian / Azerbaijani: language picker and on-screen translation
 ]
+
+LANGS = ["ru", "az"]  # translations live in src/lang/*.tsv: columns en, ru, az (one row per English text)
 
 LIVE_API = "https://aq-api-production.up.railway.app"
 
@@ -45,7 +49,20 @@ def main():
     api = sys.argv[1] if len(sys.argv) > 1 else LIVE_API
     out_name = sys.argv[2] if len(sys.argv) > 2 else "index.html"
 
-    js = "\n".join(read("js", name) for name in JS_FILES) + "\nboot();\n"
+    dicts = {code: {} for code in LANGS}
+    for name in sorted(os.listdir(os.path.join(SRC, "lang"))):
+        if not name.endswith(".tsv"):
+            continue
+        with open(os.path.join(SRC, "lang", name), encoding="utf-8") as f:
+            rows = [r.rstrip("\n").split("\t") for r in f if r.strip() and not r.startswith("#")]
+        head = rows[0]
+        for r in rows[1:]:
+            en = r[0].strip()
+            for i, code in enumerate(head[1:], 1):
+                if code in dicts and i < len(r) and r[i].strip():
+                    dicts[code][en] = r[i].strip()
+    js = "const I18N_DICT = " + json.dumps(dicts, ensure_ascii=False) + ";\n"
+    js += "\n".join(read("js", name) for name in JS_FILES) + "\nboot();\n"
     if api != LIVE_API:
         js, n = re.subn(r"const API='[^']*';", "const API='" + api + "';", js, count=1)
         if n != 1:

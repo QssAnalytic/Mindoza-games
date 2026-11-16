@@ -1,0 +1,635 @@
+# Mindoza interface translations. One row per English text: en <TAB> ru <TAB> az.
+# {n} = any number, {x} = any text (translated too). {n1}/{n2}, {x1}/{x2} pick by position when word order changes.
+# Russian plurals: {pl:монета|монеты|монет} follows the number before it.
+en	ru	az
+# ---- platform ----
+Learning games for every grade	Обучающие игры для каждого класса	Hər sinif üçün tədris oyunları
+Play. Learn.	Играй. Учись.	Oyna. Öyrən.
+Level up in every class.	Расти в каждом предмете.	Hər dərsdə səviyyəni artır.
+Pick your grade, choose a game and play as your own fruit character. Grade {n} is open now:	Выбери класс и игру и играй своим персонажем-фруктом. Сейчас открыт {n} класс:	Sinfini və oyunu seç, öz meyvə qəhrəmanınla oyna. Hazırda {n}-ci sinif açıqdır:
+Maths: Algebra Quest.	Математика: Algebra Quest.	Riyaziyyat: Algebra Quest.
+Win back ten Math Crystals from Dr. Chaos across ten worlds, each a different game.	Верни у Доктора Хаоса десять математических кристаллов в десяти мирах, и каждый мир — отдельная игра.	On dünyada Doktor Xaosdan on Riyaziyyat Kristalını geri qaytar. Hər dünya ayrıca bir oyundur.
+ICT: Excel Lab.	Информатика: Excel Lab.	İnformatika: Excel Lab.
+Science: Cell Lab.	Естествознание: Cell Lab.	Təbiət elmləri: Cell Lab.
+KS{n} Physics, Chemistry, Biology and Spanish.	Физика, химия, биология и испанский (KS{n}).	Fizika, kimya, biologiya və ispan dili (KS{n}).
+Create a free account so your progress, coins and stars are saved and you can carry on from any device.	Создай бесплатный аккаунт: прогресс, монеты и звёзды сохранятся, и ты сможешь продолжить с любого устройства.	Pulsuz hesab yarat: irəliləyişin, sikkələrin və ulduzların yadda qalacaq, istənilən cihazdan davam edə biləcəksən.
+Sign up	Регистрация	Qeydiyyat
+Sign in	Войти	Daxil ol
+Your name	Твоё имя	Adın
+Nickname	Ник	Ləqəb
+(optional)	(необязательно)	(istəyə bağlı)
+Username	Логин	İstifadəçi adı
+Password	Пароль	Şifrə
+Show	Показать	Göstər
+Hide	Скрыть	Gizlət
+Create account and play	Создать аккаунт и играть	Hesab yarat və oyna
+Already have an account? Choose Sign in above.	Уже есть аккаунт? Нажми «Войти» вверху.	Artıq hesabın var? Yuxarıda «Daxil ol» seç.
+Don't have an account? Choose Sign up above.	Нет аккаунта? Нажми «Регистрация» вверху.	Hesabın yoxdur? Yuxarıda «Qeydiyyat» seç.
+Sign in and play	Войти и играть	Daxil ol və oyna
+e.g. Aysel M.	например, Айсель М.	məs. Aysel M.
+e.g. Blue Rocket	например, Синяя Ракета	məs. Mavi Raket
+letters and numbers	буквы и цифры	hərf və rəqəmlər
+at least {n} characters	не меньше {n} символов	ən azı {n} simvol
+Sign out	Выйти	Çıxış
+Lv	Ур.	Səv.
+Lv {n}	Ур. {n}	Səv. {n}
+XP	XP	XP
+Map	Карта	Xəritə
+Friends	Друзья	Dostlar
+Shop	Магазин	Mağaza
+Progress	Прогресс	İrəliləyiş
+Grade	Класс	Sinif
+Grade {n}	{n} класс	{n}-ci sinif
+All games	Все игры	Bütün oyunlar
+Maths	Математика	Riyaziyyat
+Science	Естествознание	Təbiət elmləri
+ICT	Информатика	İnformatika
+Physics	Физика	Fizika
+Chemistry	Химия	Kimya
+Biology	Биология	Biologiya
+Spanish	Испанский	İspan dili
+Mindoza games	Игры Mindoza	Mindoza oyunları
+Hi {x}, pick a game	Привет, {x}! Выбери игру	Salam, {x}! Oyun seç
+Choose your grade, then a game. Your coins, XP and character are shared across every game.	Выбери класс, потом игру. Монеты, XP и персонаж общие для всех игр.	Əvvəl sinfini, sonra oyunu seç. Sikkələr, XP və qəhrəmanın bütün oyunlarda ortaqdır.
+Negatives to algebraic fractions · {n} worlds	От отрицательных чисел до алгебраических дробей · миров: {n}	Mənfi ədədlərdən cəbri kəsrlərə qədər · {n} dünya
+{n} of {n} worlds cleared · {n}/{n} ★	Пройдено миров: {n} из {n} · {n}/{n} ★	{n2} dünyadan {n1}-i keçildi · {n3}/{n4} ★
+{n} of {n} levels cleared · {n}/{n} ★	Пройдено уровней: {n} из {n} · {n}/{n} ★	{n2} səviyyədən {n1}-i keçildi · {n3}/{n4} ★
+Welcome, {x}!	Добро пожаловать, {x}!	Xoş gəldin, {x}!
+Mindoza Games home	Главная Mindoza Games	Mindoza Games ana səhifə
+Your profile	Твой профиль	Profilin
+Your profile (@{x})	Твой профиль (@{x})	Profilin (@{x})
+Coins	Монеты	Sikkələr
+Experience	Опыт	Təcrübə
+Settings: sounds, light or dark, nickname	Настройки: звуки, светлая или тёмная тема, ник	Ayarlar: səslər, açıq və ya tünd fon, ləqəb
+Settings	Настройки	Ayarlar
+Games by grade and class	Игры по классам и предметам	Siniflər və fənlər üzrə oyunlar
+Games available	Доступные игры	Mövcud oyunlar
+Your character: drag me around	Твой персонаж: перетаскивай меня	Qəhrəmanın: məni sürüşdür
+Back to map	Назад к карте	Xəritəyə qayıt
+Back to the map	Назад к карте	Xəritəyə qayıt
+Language	Язык	Dil
+# shop
+Pick your character	Выбери персонажа	Qəhrəmanını seç
+Style your character	Наряди своего персонажа	Qəhrəmanını bəzə
+Spend the coins you earn from correct answers. You have	Трать монеты, заработанные за правильные ответы. У тебя	Düzgün cavablarla qazandığın sikkələri xərclə. Səndə
+coins.	монет.	sikkə var.
+You have {n} coins.	У тебя {n} {pl:монета|монеты|монет}.	Səndə {n} sikkə var.
+Characters	Персонажи	Qəhrəmanlar
+Hats	Шапки	Papaqlar
+Trails	Следы	İzlər
+Equipped	Надето	Geyinilib
+Equip	Надеть	Geyin
+Buy	Купить	Al
+Blueberry	Черника	Qaragilə
+Small, round and super brave	Маленькая, круглая и очень смелая	Balaca, yumru və çox cəsur
+Strawberry	Клубника	Çiyələk
+Sweet, sunny and always smiling	Сладкая, солнечная и всегда улыбается	Şirin, günəşli və həmişə gülümsəyən
+Banana	Банан	Banan
+Bendy, bouncy and full of jokes	Гибкий, прыгучий и полон шуток	Əyilən, hoppanan və zarafatcıl
+Watermelon	Арбуз	Qarpız
+Cool as a summer slice	Свежий, как летний ломтик	Yay dilimi kimi sərin
+Pomegranate	Гранат	Nar
+A royal crown full of ideas	Королевская корона, полная идей	İdeyalarla dolu şah tacı
+Pineapple	Ананас	Ananas
+Spiky outside, kind inside	Колючий снаружи, добрый внутри	Çölü tikanlı, içi mehriban
+Apple	Яблоко	Alma
+The clever one, top of the class	Самое умное, лучшее в классе	Ağıllısı, sinfin ən yaxşısı
+No hat	Без шапки	Papaqsız
+Cap	Кепка	Kepka
+Crown	Корона	Tac
+Wizard hat	Шляпа волшебника	Sehrbaz papağı
+Headphones	Наушники	Qulaqlıq
+Miner helmet	Шлем шахтёра	Mədənçi dəbilqəsi
+Party hat	Праздничный колпак	Bayram papağı
+Cute bow	Милый бантик	Şirin bant
+Matches your fruit	Под цвет твоего фрукта	Meyvənə uyğun rəngdə
+Flower	Цветок	Gül
+A little bloom	Маленький цветочек	Kiçik çiçək
+Flower crown	Венок из цветов	Gül çələngi
+Fresh from the garden	Прямо из сада	Təzə bağdan
+Bunny ears	Заячьи ушки	Dovşan qulaqları
+Cat ears	Кошачьи ушки	Pişik qulaqları
+Pompom beanie	Шапка с помпоном	Popon papaq
+Tiara	Тиара	Tiara
+Halo	Нимб	Nur halqası
+No trail	Без следа	İzsiz
+Sparkle	Искорки	Parıltı
+Rainbow	Радуга	Göy qurşağı
+Flame	Пламя	Alov
+Bubbles	Пузыри	Qabarcıqlar
+Comet	Комета	Kometa
+Hearts	Сердечки	Ürəklər
+Gold stars	Золотые звёзды	Qızıl ulduzlar
+Ocean	Океан	Okean
+Mint	Мята	Nanə
+Candy	Конфетки	Konfet
+Galaxy	Галактика	Qalaktika
+Sunset	Закат	Gün batımı
+Snowflakes	Снежинки	Qar dənələri
+Leaves	Листья	Yarpaqlar
+Petals	Лепестки	Ləçəklər
+Not enough coins yet. Answer questions to earn more!	Пока не хватает монет. Отвечай на вопросы, чтобы заработать больше!	Hələ sikkə çatmır. Daha çox qazanmaq üçün suallara cavab ver!
+# settings
+Sounds	Звуки	Səslər
+All sounds	Все звуки	Bütün səslər
+Turn every sound on or off	Включить или выключить все звуки	Bütün səsləri aç və ya bağla
+Music	Музыка	Musiqi
+Background tunes in each game	Фоновая музыка в каждой игре	Hər oyunda fon musiqisi
+Right & wrong answers	Правильные и неправильные ответы	Düzgün və səhv cavablar
+The chime or buzz after each answer	Звон или гудок после каждого ответа	Hər cavabdan sonra zəng və ya vızıltı
+When you earn coins	Когда получаешь монеты	Sikkə qazananda
+Celebrations	Праздники	Təbriklər
+Level-ups, crystals and super questions	Новые уровни, кристаллы и суперзадания	Yeni səviyyələr, kristallar və super suallar
+Button taps	Нажатия кнопок	Düymə toxunuşları
+Taps, steps and building formulas	Нажатия, шаги и сборка формул	Toxunuşlar, addımlar və düstur qurmaq
+Game effects	Игровые эффекты	Oyun effektləri
+Hits, slices and explosions in the games	Удары, разрезы и взрывы в играх	Oyunlarda zərbələr, kəsiklər və partlayışlar
+Look	Вид	Görünüş
+Background	Фон	Fon
+Switch between light and dark	Переключение светлой и тёмной темы	Açıq və tünd fon arasında keçid
+Light	Светлый	Açıq
+Dark	Тёмный	Tünd
+· optional	· необязательно	· istəyə bağlı
+Save	Сохранить	Yadda saxla
+Remove	Удалить	Sil
+Calm mode	Спокойный режим	Sakit rejim
+No timers or speed bonuses	Без таймеров и бонусов за скорость	Taymer və sürət bonusu yoxdur
+Account and reset progress	Аккаунт и сброс прогресса	Hesab və irəliləyişi sıfırla
+Close settings	Закрыть настройки	Ayarları bağla
+Add a nickname	Добавь ник	Ləqəb əlavə et
+Nickname: {x}	Ник: {x}	Ləqəb: {x}
+Nickname removed	Ник удалён	Ləqəb silindi
+Saved! You are now {x}.	Сохранено! Теперь ты {x}.	Yadda saxlandı! İndi sən {x}-sən.
+Type a nickname first, or choose Remove.	Сначала напиши ник или нажми «Удалить».	Əvvəlcə ləqəb yaz və ya «Sil» seç.
+Type a nickname, or choose Skip.	Напиши ник или нажми «Пропустить».	Ləqəb yaz və ya «Keç» seç.
+Account	Аккаунт	Hesab
+Sounds, light or dark background and your nickname are in the small gear in the top corner.	Звуки, светлый или тёмный фон и ник — в маленькой шестерёнке в верхнем углу.	Səslər, açıq və ya tünd fon və ləqəbin yuxarı küncdəki kiçik dişli çarxdadır.
+Signed in as {x} (@{x}). Progress saves to your account automatically.	Ты вошёл как {x} (@{x}). Прогресс сохраняется в аккаунте автоматически.	{x} (@{x}) kimi daxil olmusan. İrəliləyişin hesabında avtomatik yadda saxlanır.
+Reset progress	Сбросить прогресс	İrəliləyişi sıfırla
+Deletes all Crystals, coins, stars, items and mastery on your account.	Удаляет все кристаллы, монеты, звёзды, предметы и прогресс освоения в твоём аккаунте.	Hesabındakı bütün kristalları, sikkələri, ulduzları, əşyaları və mənimsəməni silir.
+Reset	Сбросить	Sıfırla
+Done	Готово	Hazırdır
+Progress reset. Fresh start!	Прогресс сброшен. Начинаем заново!	İrəliləyiş sıfırlandı. Yeni başlanğıc!
+Your session ended. Please sign in again.	Сеанс завершён. Войди снова.	Sessiya bitdi. Yenidən daxil ol.
+# profile & nickname
+@{x} · Grade {n} games	@{x} · игры {n} класса	@{x} · {n}-ci sinif oyunları
+No nickname yet	Ника пока нет	Hələ ləqəb yoxdur
+Add one	Добавить	Əlavə et
+Profile picture	Фото профиля	Profil şəkli
+Upload a photo	Загрузить фото	Şəkil yüklə
+Your picture is your character. Pick one you own, or get more in the shop.	Твоя картинка — это твой персонаж. Выбери из своих или купи новых в магазине.	Şəklin sənin qəhrəmanındır. Özündə olanı seç və ya mağazadan yenisini al.
+Preparing your picture…	Готовим твою картинку…	Şəklin hazırlanır…
+Tap the picture to choose.	Нажми на картинку, чтобы выбрать.	Seçmək üçün şəklə toxun.
+{n} XP	{n} XP	{n} XP
+{n} coins	{n} {pl:монета|монеты|монет}	{n} sikkə
+{n}/{n} Crystals	Кристаллы: {n}/{n}	{n}/{n} kristal
+{n} super answers	Суперответов: {n}	{n} super cavab
+Optional	Необязательно	İstəyə bağlı
+Want a nickname?	Хочешь ник?	Ləqəb istəyirsən?
+It shows on your top bar and the leaderboard instead of your real name. You can change it any time in Settings.	Он показывается в верхней панели и в рейтинге вместо настоящего имени. Его можно поменять в Настройках.	Yuxarı paneldə və reytinqdə əsl adının yerinə görünür. İstənilən vaxt Ayarlarda dəyişə bilərsən.
+Save nickname	Сохранить ник	Ləqəbi saxla
+Skip for now	Пока пропустить	İndilik keç
+Nice to meet you, {x}!	Приятно познакомиться, {x}!	Tanış olmağımıza şadam, {x}!
+# friends
+Find your classmates by their username or nickname and send a friend request. When they say yes, you can see each other's progress.	Найди одноклассников по логину или нику и отправь заявку в друзья. Когда они согласятся, вы увидите прогресс друг друга.	Sinif yoldaşlarını istifadəçi adı və ya ləqəblə tap və dostluq sorğusu göndər. Razılaşanda bir-birinizin irəliləyişini görəcəksiniz.
+Find a player	Найти игрока	Oyunçu tap
+Search	Искать	Axtar
+Your friends ({n})	Твои друзья ({n})	Dostların ({n})
+No friends yet. Search for a classmate above.	Друзей пока нет. Найди одноклассника выше.	Hələ dostun yoxdur. Yuxarıda sinif yoldaşını axtar.
+Username or nickname	Логин или ник	İstifadəçi adı və ya ləqəb
+Friend requests ({n})	Заявки в друзья ({n})	Dostluq sorğuları ({n})
+Waiting for an answer ({n})	Ждут ответа ({n})	Cavab gözləyir ({n})
+Add friend	Добавить в друзья	Dost əlavə et
+Accept	Принять	Qəbul et
+Decline	Отклонить	Rədd et
+Cancel	Отмена	Ləğv et
+Online	В сети	Onlayn
+Online now	Сейчас в сети	İndi onlayn
+Friends!	Вы друзья!	Dostsunuz!
+Request sent	Заявка отправлена	Sorğu göndərildi
+No players found.	Игроки не найдены.	Oyunçu tapılmadı.
+Type at least 2 letters.	Введи хотя бы 2 буквы.	Ən azı 2 hərf yaz.
+# gifts, vault coins
+A gift for you	Подарок для тебя	Sənə hədiyyə
+{n} coins!	{n} {pl:монета|монеты|монет}!	{n} sikkə!
+The Mindoza team sent you a present. Tap it to open!	Команда Mindoza прислала тебе подарок. Нажми, чтобы открыть!	Mindoza komandası sənə hədiyyə göndərdi. Açmaq üçün toxun!
+Open the present	Открыть подарок	Hədiyyəni aç
+coins!	монет!	sikkə!
+Tap the coins to collect them.	Нажимай на монеты, чтобы собрать их.	Sikkələri yığmaq üçün onlara toxun.
+Continue	Продолжить	Davam et
+Collect {n} coin	Собрать {n} монету	{n} sikkə yığ
+Collect {n} coins	Собрать монеты: {n}	{n} sikkə yığ
+A message from the Mindoza team	Сообщение от команды Mindoza	Mindoza komandasından mesaj
+{n} coins were taken away	Забрано монет: {n}	{n} sikkə geri alındı
+{n} coin was taken away	Забрана {n} монета	{n} sikkə geri alındı
+The Mindoza team adjusted your coins.	Команда Mindoza изменила количество твоих монет.	Mindoza komandası sikkələrini düzəltdi.
+You now have	Теперь у тебя	İndi səndə
+A surprise from the Mindoza team	Сюрприз от команды Mindoza	Mindoza komandasından sürpriz
+You have a new look!	У тебя новый образ!	Sənin yeni görünüşün var!
+Yay!	Ура!	Yaşasın!
+OK	ОК	Oldu
+You can change it any time in the shop.	Его можно поменять в магазине в любое время.	İstənilən vaxt mağazada dəyişə bilərsən.
+# server errors and sign-in messages
+Choose how many coins to give or take (1 to 5000).	Укажи, сколько монет дать или забрать (от 1 до 5000).	Neçə sikkə verəcəyini və ya alacağını seç (1-dən 5000-ə qədər).
+Not found.	Не найдено.	Tapılmadı.
+Nothing to save.	Нечего сохранять.	Yadda saxlamağa heç nə yoxdur.
+Only the super admin can see this.	Это видит только главный администратор.	Bunu yalnız super admin görə bilər.
+Passwords need at least 6 characters.	Пароль должен быть не короче 6 символов.	Şifrə ən azı 6 simvol olmalıdır.
+Player not found.	Игрок не найден.	Oyunçu tapılmadı.
+Please sign in again.	Пожалуйста, войди снова.	Zəhmət olmasa, yenidən daxil ol.
+Please type your name (at least 2 letters).	Напиши своё имя (хотя бы 2 буквы).	Adını yaz (ən azı 2 hərf).
+Save is too large.	Сохранение слишком большое.	Yaddaş faylı çox böyükdür.
+Something went wrong on the server. Please try again.	На сервере что-то пошло не так. Попробуй ещё раз.	Serverdə nəsə səhv oldu. Yenidən cəhd et.
+That username is taken. Try another one.	Этот логин уже занят. Попробуй другой.	Bu istifadəçi adı artıq tutulub. Başqasını yoxla.
+The admin account cannot add friends.	Аккаунт администратора не может добавлять друзей.	Admin hesabı dost əlavə edə bilməz.
+Too many wrong tries. Wait 10 minutes and try again.	Слишком много неверных попыток. Подожди 10 минут и попробуй снова.	Çox səhv cəhd oldu. 10 dəqiqə gözlə və yenidən yoxla.
+Usernames need 3 to 24 letters, numbers, dots or underscores.	Логин: от 3 до 24 букв, цифр, точек или подчёркиваний.	İstifadəçi adı 3-24 hərf, rəqəm, nöqtə və ya alt xətdən ibarət olmalıdır.
+Wrong username or password.	Неверный логин или пароль.	İstifadəçi adı və ya şifrə səhvdir.
+You have lots of requests waiting. Wait for some answers first.	У тебя много заявок в ожидании. Сначала дождись ответов.	Çoxlu sorğun cavab gözləyir. Əvvəlcə cavabları gözlə.
+Can't reach the game server. Check your internet and try again.	Нет связи с игровым сервером. Проверь интернет и попробуй снова.	Oyun serverinə qoşulmaq olmur. İnterneti yoxla və yenidən cəhd et.
+just now	только что	indicə
+{n} min ago	{n} мин назад	{n} dəq əvvəl
+{n} h ago	{n} ч назад	{n} saat əvvəl
+{n} d ago	{n} дн назад	{n} gün əvvəl
+# ---- maths ----
+# Algebra Quest map and worlds
+World map	Карта мира	Dünya xəritəsi
+The Number Realm	Королевство чисел	Ədədlər Səltənəti
+{n} of {n} Crystals recovered. Tap any open world to play or replay it.	Возвращено кристаллов: {n} из {n}. Нажми на открытый мир, чтобы играть или переиграть.	{n2} kristaldan {n1}-i geri qaytarıldı. Oynamaq və ya təkrar oynamaq üçün açıq dünyaya toxun.
+Deep Dive Mine	Глубокая шахта	Dərin Mədən
+Negative integers	Отрицательные числа	Mənfi tam ədədlər
+Subway Dash	Бег по метро	Metro Qaçışı
+BIDMAS	Порядок действий	Əməllərin sırası
+Monster Arena	Арена монстров	Canavar Arenası
+Substitution	Подстановка	Əvəzetmə
+Boss Rush I	Битва с боссами I	Boss Döyüşü I
+Boss Rush II	Битва с боссами II	Boss Döyüşü II
+Boss Rush III	Битва с боссами III	Boss Döyüşü III
+Power {n}	Степень {n}	Qüvvət {n}
+Laws of indices	Свойства степеней	Qüvvət qaydaları
+Balance Dungeon	Подземелье весов	Tərəzi Zindanı
+Solving equations	Решение уравнений	Tənliklərin həlli
+Mystery Mansion	Таинственный особняк	Sirli Malikanə
+Simultaneous equations	Системы уравнений	Tənliklər sistemi
+Bracket Ninja	Ниндзя скобок	Mötərizə Ninjası
+Expanding brackets	Раскрытие скобок	Mötərizələrin açılması
+Block Builder	Строитель блоков	Blok Ustası
+Factorising	Разложение на множители	Vuruqlara ayırma
+City Builder	Строитель города	Şəhər Qurucusu
+Area of {n}D shapes	Площадь {n}D-фигур	{n}D fiqurların sahəsi
+Final Boss	Финальный босс	Son Boss
+Algebraic fractions	Алгебраические дроби	Cəbri kəsrlər
+Grand Finale	Большой финал	Böyük Final
+World {n}: {x}	Мир {n}: {x}	Dünya {n}: {x}
+{x} (locked)	{x} (закрыто)	{x} (bağlıdır)
+{n}. {x}	{n}. {x}	{n}. {x}
+· {x}	· {x}	· {x}
+World {n} · {x}	Мир {n} · {x}	Dünya {n} · {x}
+Quick lesson · {x}	Короткий урок · {x}	Qısa dərs · {x}
+Quick review · {x}	Быстрое повторение · {x}	Sürətli təkrar · {x}
+Quick review	Быстрое повторение	Sürətli təkrar
+Your explorer	Твой исследователь	Sənin kəşfiyyatçın
+Level {n}	Уровень {n}	Səviyyə {n}
+{n} correct answers · best streak {n}	Правильных ответов: {n} · лучшая серия: {n}	{n} düzgün cavab · ən yaxşı seriya {n}
+How worlds work	Как устроены миры	Dünyalar necə işləyir
+Fill the Mastery meter to {n} and get at least {n} of your last {n} right to win the Crystal. Questions get harder as you improve and easier if you get stuck.	Заполни шкалу освоения до {n} и реши правильно хотя бы {n} из последних {n} вопросов — и кристалл твой. Вопросы усложняются, когда у тебя получается, и упрощаются, если застрял.	Kristalı qazanmaq üçün mənimsəmə şkalasını {n1}-ə çatdır və son {n3} sualdan ən azı {n2}-ni düzgün cavabla. İrəlilədikcə suallar çətinləşir, ilişəndə isə asanlaşır.
+Calm mode is off	Спокойный режим выключен	Sakit rejim söndürülüb
+Calm mode is on	Спокойный режим включён	Sakit rejim açıqdır
+Calm mode removes timers and speed bonuses everywhere.	Спокойный режим убирает таймеры и бонусы за скорость везде.	Sakit rejim hər yerdə taymerləri və sürət bonuslarını götürür.
+Turn calm mode on	Включить спокойный режим	Sakit rejimi aç
+Turn calm mode off	Выключить спокойный режим	Sakit rejimi söndür
+# progress page
+Your mastery	Твоё освоение	Sənin mənimsəmən
+{n} / {n} Crystals	Кристаллы: {n} / {n}	{n} / {n} kristal
+{n} answered	Отвечено: {n}	{n} cavab
+{n}% accuracy	Точность {n}%	{n}% dəqiqlik
+Best streak {n}	Лучшая серия {n}	Ən yaxşı seriya {n}
+{n} of {n} super questions	Суперзаданий: {n} из {n}	{n2} super sualdan {n1}
+Badges	Значки	Nişanlar
+First Crystal	Первый кристалл	İlk kristal
+Clear your first world	Пройди свой первый мир	İlk dünyanı keç
+Super Brain	Супермозг	Super Beyin
+Beat the clock on a super question	Успей решить суперзадание вовремя	Super suala vaxtında cavab ver
+On Fire	В ударе	Alovlanmış
+{n} correct in a row	{n} {pl:правильный|правильных|правильных} подряд	Ardıcıl {n} düzgün cavab
+Unstoppable	Неудержимый	Dayanılmaz
+Brain Power	Сила мозга	Beyin Gücü
+Clear a world with no hints	Пройди мир без подсказок	Bir dünyanı ipucusuz keç
+Triple Star	Три звезды	Üç Ulduz
+Get {n} stars on a world	Получи {n} звезды в мире	Bir dünyada {n} ulduz qazan
+Bounce Back	Снова в строю	Geri Dönüş
+Finish the Training Room	Пройди Тренировочную комнату	Məşq otağını bitir
+Rush Rookie	Новичок битв	Döyüş Yeniyetməsi
+Beat Boss Rush I	Победи в Битве с боссами I	Boss Döyüşü I-də qalib gəl
+Rush Regular	Бывалый боец	Döyüş Ustası
+Beat Boss Rush II	Победи в Битве с боссами II	Boss Döyüşü II-də qalib gəl
+Rush Royalty	Король битв	Döyüş Kralı
+Beat Boss Rush III	Победи в Битве с боссами III	Boss Döyüşü III-də qalib gəl
+Halfway Hero	Герой полпути	Yarıyolun Qəhrəmanı
+Clear {n} worlds	Пройди {n} миров	{n} dünya keç
+Realm Restored	Королевство спасено	Səltənət Xilas Edildi
+Win the Grand Finale	Победи в Большом финале	Böyük Finalda qalib gəl
+Style Icon	Икона стиля	Stil İkonu
+Buy something in the shop	Купи что-нибудь в магазине	Mağazadan nəsə al
+Town Planner	Градостроитель	Şəhərsalan
+Build {n} buildings	Построй {n} зданий	{n} bina tik
+Badge unlocked: {x}	Новый значок: {x}	Yeni nişan: {x}
+Leaderboard	Рейтинг	Reytinq
+{x} (you)	{x} (ты)	{x} (sən)
+Score = XP + {n} per star + {n} per Crystal + {n} per Boss Rush point.	Очки = XP + {n} за звезду + {n} за кристалл + {n} за очко в Битве с боссами.	Xal = XP + hər ulduza {n} + hər kristala {n} + Boss Döyüşündə hər xala {n}.
+Boss Rush best scores	Лучшие результаты в Битвах с боссами	Boss Döyüşlərində ən yaxşı nəticələr
+Rush I:	Битва I:	Döyüş I:
+Rush II:	Битва II:	Döyüş II:
+Rush III:	Битва III:	Döyüş III:
+Grand Finale:	Большой финал:	Böyük Final:
+not played	не играл	oynanılmayıb
+Your first time on the board	Ты впервые в рейтинге	Reytinqdə ilk dəfəsən
+# play screen
+Mastery	Освоение	Mənimsəmə
+Tier {n}	Уровень сложности {n}	Çətinlik {n}
+Hint {n} · {n}	Подсказка {n} · {n}	İpucu {n} · {n}
+Hint	Подсказка	İpucu
+Worked example	Разобранный пример	Həll nümunəsi
+Last {n} answers	Последние {n} ответов	Son {n} cavab
+Level time	Время уровня	Səviyyə vaxtı
+Streak	Серия	Seriya
+Check	Проверить	Yoxla
+Maths keys	Математическая клавиатура	Riyazi düymələr
+Clear	Очистить	Təmizlə
+Answer	Ответ	Cavab
++{n} mastery · +{n} coins · Speedy!	+{n} к освоению · +{n} {pl:монета|монеты|монет} · Быстро!	+{n} mənimsəmə · +{n} sikkə · Sürətli!
++{n} mastery · +{n} coins	+{n} к освоению · +{n} {pl:монета|монеты|монет}	+{n} mənimsəmə · +{n} sikkə
+Level up! Tier {n}	Новый уровень! Сложность {n}	Səviyyə artdı! Çətinlik {n}
+Easing off to Tier {n}	Чуть проще: сложность {n}	Bir az asanlaşır: çətinlik {n}
+Review nailed! +2 coins	Повторение пройдено! +2 монеты	Təkrar əla alındı! +2 sikkə
+How it works	Как это работает	Necə işləyir
+Watch the example…	Смотри пример…	Nümunəyə bax…
+Let's go!	Поехали!	Başlayaq!
+Start	Начать	Başla
+Skip	Пропустить	Keç
+Not quite, here is how	Не совсем. Вот как надо	Tam deyil, belə həll olunur
+Correct answer:	Правильный ответ:	Düzgün cavab:
+A similar question is coming up soon so you can try again.	Скоро будет похожий вопрос — попробуешь ещё раз.	Tezliklə oxşar sual gələcək, yenidən cəhd edə bilərsən.
+Next question	Следующий вопрос	Növbəti sual
+Feedback	Отзыв об ответе	Cavaba rəy
+Correct!	Верно!	Düzdür!
+Out of hearts? No problem.	Закончились сердечки? Не беда.	Ürəklər bitdi? Problem deyil.
+Training Room	Тренировочная комната	Məşq otağı
+Let's reload your brain with one worked example and two guided questions. Then you are straight back in with fresh hearts.	Перезарядим мозг: один разобранный пример и два вопроса с подсказками. Потом сразу обратно в игру с новыми сердечками.	Beynini bir həll nümunəsi və iki köməkli sualla yeniləyək. Sonra təzə ürəklərlə dərhal oyuna qayıdacaqsan.
+Guided question {n} of {n}	Вопрос с подсказкой {n} из {n}	Köməkli sual {n}/{n}
+Tip:	Совет:	Məsləhət:
+World {n} mastered	Мир {n} освоен	Dünya {n} mənimsənildi
+Crystal recovered!	Кристалл возвращён!	Kristal geri qaytarıldı!
+Accuracy {n}% · +{n} coins · +{n} XP	Точность {n}% · +{n} {pl:монета|монеты|монет} · +{n} XP	Dəqiqlik {n}% · +{n} sikkə · +{n} XP
+Time	Время	Vaxt
+The Grand Finale is open. One last showdown!	Большой финал открыт. Последняя схватка!	Böyük Final açıldı. Son döyüş!
+Keep practising	Продолжить тренировку	Məşqə davam et
+Play again	Играть снова	Yenidən oyna
+So close!	Почти получилось!	Az qaldı!
+Score	Очки	Xal
+Phase {n}! Dr. Chaos is getting angrier!	Фаза {n}! Доктор Хаос злится всё сильнее!	Faza {n}! Doktor Xaos daha da qəzəblənir!
+Boss fight against Dr. Chaos	Битва с Доктором Хаосом	Doktor Xaosla döyüş
+DR. CHAOS · PHASE {n}	ДОКТОР ХАОС · ФАЗА {n}	DOKTOR XAOS · FAZA {n}
+Clear World {n}	Пройти мир {n}	Dünya {n}-i keç
+Clear Level {n}	Пройти уровень {n}	Səviyyə {n}-i keç
+# question prompts that appear in many worlds
+Work out	Вычисли	Hesabla
+Simplify	Упрости	Sadələşdir
+Solve the equation	Реши уравнение	Tənliyi həll et
+Find both values	Найди оба значения	Hər iki qiyməti tap
+Factorise fully	Разложи на множители полностью	Tam vuruqlara ayır
+Substitute to find the value	Подставь и найди значение	Əvəz et və qiyməti tap
+Work out the value to power your attack!	Вычисли значение, чтобы зарядить атаку!	Hücumunu gücləndirmək üçün qiyməti hesabla!
+Damage =	Урон =	Zərbə =
+Crack the vault	Взломать сейф	Seyfi aç
+Find both values, then check them in BOTH clues.	Найди оба значения и проверь их в ОБЕИХ подсказках.	Hər iki qiyməti tap, sonra HƏR İKİ ipucunda yoxla.
+Two clue cards and a locked vault	Две карточки-подсказки и запертый сейф	İki ipucu kartı və bağlı seyf
+Balance scale	Весы	Tərəzi
+Monster battle	Битва с монстром	Canavar döyüşü
+Blocked	Закрыто	Bağlıdır
+Run into the part you must work out FIRST. Use ← → or tap a lane to dash.	Беги к части, которую нужно вычислить ПЕРВОЙ. Жми ← → или нажми на дорожку.	ƏVVƏLCƏ hesablanmalı olan hissəyə qaç. ← → düymələrindən istifadə et və ya zolağa toxun.
+Drag a card onto the scale (or tap it) to do it to BOTH sides.	Перетащи карточку на весы (или нажми на неё), чтобы сделать это с ОБЕИМИ сторонами.	Kartı tərəziyə sürüşdür (və ya toxun) ki, bunu HƏR İKİ tərəfə edəsən.
+Tap a gem or a button.	Нажми на кристалл или кнопку.	Daş-qaşa və ya düyməyə toxun.
+Which temperature is COLDER?	Какая температура ХОЛОДНЕЕ?	Hansı temperatur DAHA SOYUQDUR?
+# super questions, mystery doors, vault
+Super question!	Суперзадание!	Super sual!
+Super question	Суперзадание	Super sual
+{n} seconds. Ready?	{n} секунд. Готов?	{n} saniyə. Hazırsan?
+Work it out	Реши	Həll et
+Answer in time for a	Ответь вовремя и получи	Vaxtında cavab ver və qazan:
+{n}× progress boost	ускорение прогресса ×{n}	{n}× irəliləyiş sürətləndiricisi
+and	и	və
++{n} bonus coins	+{n} {pl:бонусная монета|бонусные монеты|бонусных монет}	+{n} bonus sikkə
+Time's up!	Время вышло!	Vaxt bitdi!
+Rare event	Редкое событие	Nadir hadisə
+Mystery Doors!	Таинственные двери!	Sirli Qapılar!
+Pick a door. Behind them are one	Выбери дверь. За ними один	Bir qapı seç. Onların arxasında bir
+easy	лёгкий	asan
+, one	, один	, bir
+medium	средний	orta
+and one	и один	və bir
+hard	трудный	çətin
+question, but you cannot see which is which. Answer in time for	вопрос, но ты не знаешь, где какой. Ответь вовремя и получи	sual var, amma hansının harada olduğunu bilmirsən. Vaxtında cavab ver və qazan:
++{n}% progress	+{n}% прогресса	+{n}% irəliləyiş
++{n} coins	+{n} {pl:монета|монеты|монет}	+{n} sikkə
+Easy	Лёгкий	Asan
+Medium	Средний	Orta
+Hard	Трудный	Çətin
+Red door	Красная дверь	Qırmızı qapı
+Blue door	Синяя дверь	Mavi qapı
+Green door	Зелёная дверь	Yaşıl qapı
+VAULT GAME!	ИГРА СО СЕЙФОМ!	SEYF OYUNU!
+This one is	Этот вопрос	Bu sual
+harder	сложнее	daha çətindir
+. Answer it right and the vault opens. Tap the coins inside to keep them.	. Ответь правильно — и сейф откроется. Нажимай на монеты внутри, чтобы забрать их.	. Düzgün cavab ver, seyf açılsın. İçindəki sikkələri götürmək üçün onlara toxun.
+One try only!	Только одна попытка!	Yalnız bir cəhd!
+Crack the code	Разгадай код	Kodu aç
+True or false?	Правда или ложь?	Doğru, yoxsa yanlış?
+True	Правда	Doğru
+False	Ложь	Yanlış
++{n} coins inside!	+{n} {pl:монета|монеты|монет} внутри!	İçində +{n} sikkə!
+coins inside!	монет внутри!	sikkə içəridə!
+The vault stays locked.	Сейф остался закрытым.	Seyf bağlı qaldı.
+Pick the right answer	Выбери правильный ответ	Düzgün cavabı seç
+Choose one	Выбери один	Birini seç
+# ---- admin ----
+Super admin	Главный администратор	Super admin
+Admin	Админ	Admin
+Claim powers	Получить возможности	Səlahiyyətləri al
+Powers only affect your own admin account. Players never see them, and your play is left out of rankings and analytics.	Возможности действуют только на твой аккаунт администратора. Игроки их не видят, а твоя игра не учитывается в рейтингах и аналитике.	Səlahiyyətlər yalnız sənin admin hesabına aiddir. Oyunçular onları görmür, sənin oyunun reytinqə və analitikaya daxil edilmir.
+Game powers	Игровые возможности	Oyun səlahiyyətləri
+Infinite coins	Бесконечные монеты	Sonsuz sikkə
+Your coin balance becomes ∞. Hints and shop items are free.	Баланс монет становится ∞. Подсказки и товары в магазине бесплатны.	Sikkə balansın ∞ olur. İpucları və mağaza əşyaları pulsuzdur.
+Open every world and level	Открыть все миры и уровни	Bütün dünyaları və səviyyələri aç
+All Algebra Quest worlds, Boss Rushes, the Grand Finale and every Excel Lab level open without clearing anything.	Все миры Algebra Quest, Битвы с боссами, Большой финал и все уровни Excel Lab открыты без прохождения.	Algebra Quest-in bütün dünyaları, Boss Döyüşləri, Böyük Final və Excel Lab-ın bütün səviyyələri heç nə keçmədən açılır.
+Infinite hearts	Бесконечные сердечки	Sonsuz ürək
+Wrong answers never cost a heart, so the Training Room never interrupts.	Неверные ответы не отнимают сердечки, поэтому Тренировочная комната не мешает.	Səhv cavablar ürək aparmır, ona görə Məşq otağı mane olmur.
+Answer reveal	Показ ответа	Cavabı göstər
+Shows the correct answer under every question, so you can test worlds quickly.	Показывает правильный ответ под каждым вопросом, чтобы быстро проверять миры.	Hər sualın altında düzgün cavabı göstərir ki, dünyaları tez yoxlayasan.
+Instant clear	Мгновенное прохождение	Dərhal keçid
+Adds a "Clear world" or "Clear level" button to the game screen that wins it immediately.	Добавляет на экран кнопку «Пройти мир» или «Пройти уровень», которая сразу засчитывает победу.	Oyun ekranına dərhal qalib gətirən «Dünyanı keç» və ya «Səviyyəni keç» düyməsi əlavə edir.
+Own every item	Все предметы твои	Bütün əşyalar sənindir
+Unlocks every character, hat and trail in the shop.	Открывает всех персонажей, шапки и следы в магазине.	Mağazadakı bütün qəhrəmanları, papaqları və izləri açır.
+Claim	Получить	Al
+Claimed	Получено	Alınıb
+Complete everything	Пройти всё	Hər şeyi tamamla
+Marks every Algebra Quest world and Excel Lab level as cleared with {n} stars on your admin account.	Отмечает все миры Algebra Quest и уровни Excel Lab пройденными на {n} звезды в твоём аккаунте администратора.	Admin hesabında Algebra Quest-in bütün dünyalarını və Excel Lab-ın bütün səviyyələrini {n} ulduzla keçilmiş kimi qeyd edir.
+Insight powers	Аналитика	Analitika səlahiyyətləri
+Live dashboard	Живая панель	Canlı panel
+Registered users, who is online now, sign-ins, sign-outs and everything players do on the site.	Зарегистрированные пользователи, кто сейчас в сети, входы, выходы и всё, что игроки делают на сайте.	Qeydiyyatlı istifadəçilər, indi kim onlayndır, girişlər, çıxışlar və oyunçuların saytda etdiyi hər şey.
+Open	Открыть	Aç
+Player inspector	Просмотр игроков	Oyunçu baxışı
+Every player with rank, level, score, accuracy and where they are now.	Все игроки: место, уровень, очки, точность и где они сейчас.	Hər oyunçu: yeri, səviyyəsi, xalı, dəqiqliyi və indi harada olduğu.
+Stage analytics	Аналитика по уровням	Mərhələ analitikası
+What is happening at each world and level, per game: starts, clears, accuracy, time, hints, stuck players and weakest skills.	Что происходит в каждом мире и уровне каждой игры: старты, прохождения, точность, время, подсказки, застрявшие игроки и самые слабые навыки.	Hər oyunun hər dünyasında və səviyyəsində nə baş verir: başlamalar, keçidlər, dəqiqlik, vaxt, ipucları, ilişib qalan oyunçular və ən zəif bacarıqlar.
+Live leaderboard	Живой рейтинг	Canlı reytinq
+The ranking your players see, by score.	Рейтинг по очкам, который видят игроки.	Oyunçuların gördüyü xala görə reytinq.
+Claim all powers	Получить все возможности	Bütün səlahiyyətləri al
+All powers claimed	Все возможности получены	Bütün səlahiyyətlər alındı
+Mindoza control room	Пульт управления Mindoza	Mindoza idarəetmə otağı
+Refresh	Обновить	Yenilə
+Registered users	Зарегистрированные пользователи	Qeydiyyatlı istifadəçilər
+New this week	Новые за неделю	Bu həftə yeni
+Active today	Активны сегодня	Bu gün aktiv
+Active this week	Активны за неделю	Bu həftə aktiv
+Answers given	Ответов дано	Verilən cavablar
+Overall accuracy	Общая точность	Ümumi dəqiqlik
+Super questions won	Выиграно суперзаданий	Qazanılan super suallar
+Dashboard	Панель	Panel
+Users	Пользователи	İstifadəçilər
+Worlds	Миры	Dünyalar
+Last {n} days	Последние {n} дней	Son {n} gün
+New sign-ups	Новые регистрации	Yeni qeydiyyatlar
+Active players	Активные игроки	Aktiv oyunçular
+{x}: {n} sign-ups	{x}: регистраций — {n}	{x}: {n} qeydiyyat
+{x}: {n} active, {n} answers	{x}: активны — {n}, ответов — {n}	{x}: {n} aktiv, {n} cavab
+{n} sign-ups and {n} answers in the last {n} days.	{n} регистраций и {n} ответов за последние {n} дней.	Son {n3} gündə {n1} qeydiyyat və {n2} cavab.
+Who's around	Кто сейчас здесь	Kim buradadır
+Algebra W{n}	Алгебра М{n}	Cəbr D{n}
+Excel L{n}	Excel У{n}	Excel S{n}
+Excel	Excel	Excel
+Live activity	Активность в реальном времени	Canlı fəaliyyət
+Everything	Всё	Hamısı
+Sign-ins	Входы	Girişlər
+Levels	Уровни	Səviyyələr
+Super questions & doors	Суперзадания и двери	Super suallar və qapılar
+Shop and profile	Магазин и профиль	Mağaza və profil
+started {x} Level {n} ({x})	начал(а) {x}, уровень {n} ({x})	{x}, səviyyə {n} ({x}) başladı
+started World {n} ({x})	начал(а) мир {n} ({x})	Dünya {n} ({x}) başladı
+cleared World {n} ({x})	прошёл(а) мир {n} ({x})	Dünya {n} ({x}) keçdi
+cleared {x} Level {n} ({x})	прошёл(а) {x}, уровень {n} ({x})	{x}, səviyyə {n} ({x}) keçdi
+with {n}★	на {n}★	{n}★ ilə
+went to the Training Room in World {n} ({x})	попал(а) в Тренировочную комнату в мире {n} ({x})	Dünya {n} ({x}) daxilində Məşq otağına getdi
+created an account	создал(а) аккаунт	hesab yaratdı
+signed in	вошёл (вошла)	daxil oldu
+signed out	вышел (вышла)	çıxdı
+look	образ	görünüş
+take	забрано	alındı
+gift	подарок	hədiyyə
+Newest users	Новые пользователи	Ən yeni istifadəçilər
+@{x} · joined {n} min ago	@{x} · с нами {n} мин	@{x} · {n} dəq əvvəl qoşulub
+@{x} · joined {x}	@{x} · с нами с {x}	@{x} · qoşulub: {x}
+See all registered users	Все зарегистрированные пользователи	Bütün qeydiyyatlı istifadəçilər
+Sign-ups and active players per day	Регистрации и активные игроки по дням	Gündəlik qeydiyyatlar və aktiv oyunçular
+{n} registered users · tap a row for details	Зарегистрировано: {n} · нажми на строку, чтобы узнать больше	{n} qeydiyyatlı istifadəçi · ətraflı üçün sətrə toxun
+Player	Игрок	Oyunçu
+Status	Статус	Status
+Algebra: now at	Алгебра: сейчас на	Cəbr: indi burada
+Cell Lab: now at	Cell Lab: сейчас на	Cell Lab: indi burada
+Excel Lab: now at	Excel Lab: сейчас на	Excel Lab: indi burada
+Level	Уровень	Səviyyə
+Crystals	Кристаллы	Kristallar
+Stars	Звёзды	Ulduzlar
+Accuracy	Точность	Dəqiqlik
+Answers	Ответы	Cavablar
+Best streak	Лучшая серия	Ən yaxşı seriya
+Cell Lab levels	Уровни Cell Lab	Cell Lab səviyyələri
+Excel levels	Уровни Excel	Excel səviyyələri
+Joined	Регистрация	Qoşulub
+World {n}	Мир {n}	Dünya {n}
+Search by name or username	Поиск по имени или логину	Ad və ya istifadəçi adı ilə axtar
+Search players	Поиск игроков	Oyunçu axtar
+Sort by {x}	Сортировать: {x}	Sırala: {x}
+Sort by #	Сортировать по месту	Yerə görə sırala
+Hardest world: {n}. {x} ({n}%)	Самый трудный мир: {n1}. {x} ({n2}%)	Ən çətin dünya: {n1}. {x} ({n2}%)
+Most players stuck at: world {n} ({n})	Больше всего застряли в мире {n} ({n})	Ən çox ilişən dünya: {n} ({n})
+Accuracy by world	Точность по мирам	Dünyalar üzrə dəqiqlik
+Accuracy per world	Точность по каждому миру	Hər dünya üzrə dəqiqlik
+Started	Начали	Başlayıb
+Cleared	Прошли	Keçib
+Stuck here now	Застряли здесь	Burada ilişib
+Avg answer time	Среднее время ответа	Orta cavab vaxtı
+{n} s	{n} с	{n} san
+Avg clear time	Среднее время прохождения	Orta keçid vaxtı
+Fastest clear	Самое быстрое прохождение	Ən sürətli keçid
+Super questions	Суперзадания	Super suallar
+Hint use	Подсказки	İpucu istifadəsi
+Play sessions	Игровые сессии	Oyun sessiyaları
+Sub-skills, weakest first	Навыки, сначала самые слабые	Alt bacarıqlar, əvvəl ən zəifləri
+of {n}	из {n}	{n}-dən
+No answers yet.	Ответов пока нет.	Hələ cavab yoxdur.
+Player #{n} · @{x}	Игрок №{n} · @{x}	Oyunçu №{n} · @{x}
+· joined {x}	· с нами с {x}	· qoşulub: {x}
+Give or take coins	Дать или забрать монеты	Sikkə ver və ya al
+Give coins	Дать монеты	Sikkə ver
+Take coins	Забрать монеты	Sikkə al
+Tap again to take {n}	Нажми ещё раз, чтобы забрать {n}	{n} almaq üçün yenidən toxun
+Given coins arrive as a present to open. Taken coins are removed (never below {n}) and the player sees a short message. Both happen next time they are on the home page or the map.	Подаренные монеты приходят подарком, который нужно открыть. Забранные монеты списываются (баланс не меньше {n}), и игрок видит короткое сообщение. Всё срабатывает, когда игрок в следующий раз откроет главную страницу или карту.	Verilən sikkələr açılacaq hədiyyə kimi gəlir. Alınan sikkələr silinir (balans {n}-dan aşağı düşmür) və oyunçu qısa mesaj görür. Hər ikisi oyunçu növbəti dəfə ana səhifəni və ya xəritəni açanda baş verir.
+Message (optional), e.g. Great work!	Сообщение (необязательно), например: Отличная работа!	Mesaj (istəyə bağlı), məs. Əla iş!
+How many coins	Сколько монет	Neçə sikkə
+Sent {n} coins!	Отправлено монет: {n}!	{n} sikkə göndərildi!
+They will see a present to open.	Игрок увидит подарок, который нужно открыть.	Oyunçu açmalı olduğu hədiyyə görəcək.
+Taking {n} coins.	Забираем монет: {n}.	{n} sikkə alınır.
+They are removed next time the player opens the home page or the map.	Они спишутся, когда игрок в следующий раз откроет главную страницу или карту.	Oyunçu növbəti dəfə ana səhifəni və ya xəritəni açanda silinəcək.
+Choose between 1 and 5000 coins.	Выбери от 1 до 5000 монет.	1-dən 5000-ə qədər sikkə seç.
+Change their look	Изменить образ	Görünüşünü dəyiş
+Character	Персонаж	Qəhrəman
+Hat	Шапка	Papaq
+Trail	След	İz
+Message (optional)	Сообщение (необязательно)	Mesaj (istəyə bağlı)
+Change look	Изменить образ	Görünüşü dəyiş
+Look changed!	Образ изменён!	Görünüş dəyişdi!
+They will see it next time they open the home page or the map.	Игрок увидит это, когда в следующий раз откроет главную страницу или карту.	Oyunçu bunu növbəti dəfə ana səhifəni və ya xəritəni açanda görəcək.
+The new character, hat and trail are added to their shop for free and switched on next time they open the home page or the map.	Новый персонаж, шапка и след бесплатно добавляются в магазин игрока и включаются, когда он в следующий раз откроет главную страницу или карту.	Yeni qəhrəman, papaq və iz oyunçunun mağazasına pulsuz əlavə olunur və o, növbəti dəfə ana səhifəni və ya xəritəni açanda işə düşür.
+Score {n}	Очки {n}	Xal {n}
+{n}/{n} stars	Звёзды: {n}/{n}	{n}/{n} ulduz
+Super {n}/{n}	Супер {n}/{n}	Super {n}/{n}
+Character: {x}	Персонаж: {x}	Qəhrəman: {x}
+Algebra Quest now at	Algebra Quest: сейчас на	Algebra Quest: indi burada
+Cell Lab now at	Cell Lab: сейчас на	Cell Lab: indi burada
+Excel Lab now at	Excel Lab: сейчас на	Excel Lab: indi burada
+Algebra Quest worlds	Миры Algebra Quest	Algebra Quest dünyaları
+{n} answers · {n}%	Ответов: {n} · {n}%	{n} cavab · {n}%
+· cleared, {n}★	· пройден, {n}★	· keçilib, {n}★
+Needs help with	Нужна помощь с	Kömək lazımdır:
+(World {n})	(мир {n})	(Dünya {n})
+{n}% of {n}	{n}% из {n}	{n2}-dən {n1}%
+Recent activity	Недавняя активность	Son fəaliyyət
+Close	Закрыть	Bağla
+# ---- leftovers found in testing ----
+Nine spreadsheet missions on cell references, formulas, $H${n} and IF, each in its own game style.	Девять миссий с таблицами: ссылки на ячейки, формулы, $H${n} и ЕСЛИ, у каждой свой стиль игры.	Cədvəllərlə doqquz missiya: xana istinadları, düsturlar, $H${n} və ƏGƏR; hər birinin öz oyun üslubu var.
+Three missions on plant cells, the microscope and specialised cells from Workbook {n}.	Три миссии о растительных клетках, микроскопе и специализированных клетках из рабочей тетради {n}.	{n}-ci iş dəftərindən bitki hüceyrələri, mikroskop və ixtisaslaşmış hüceyrələr haqqında üç missiya.
+Volt Voyage, Atom Forge, Bio Odyssey and ¡Vamos!: forty {n}-question missions that follow the BBC Bitesize KS{n} guides, each level a different game.	Volt Voyage, Atom Forge, Bio Odyssey и ¡Vamos!: сорок миссий по {n} вопросов по программе BBC Bitesize KS{n}, и каждый уровень — отдельная игра.	Volt Voyage, Atom Forge, Bio Odyssey və ¡Vamos!: BBC Bitesize KS{n2} proqramı üzrə {n1} suallıq qırx missiya, hər səviyyə ayrıca oyundur.
+Unit {n} Cells: plant cells, microscopes, specialised cells · {n} levels	Раздел {n}. Клетки: растительные клетки, микроскоп, специализированные клетки · уровней: {n}	Bölmə {n}. Hüceyrələr: bitki hüceyrələri, mikroskop, ixtisaslaşmış hüceyrələr · {n} səviyyə
+Lesson {n}: School Shop & IF Decision Lab · {n} levels	Урок {n}: Школьный магазин и лаборатория ЕСЛИ · уровней: {n}	Dərs {n}: Məktəb mağazası və ƏGƏR laboratoriyası · {n} səviyyə
+KS{n} Electricity & circuits · {n} levels	KS{n}: электричество и цепи · уровней: {n}	KS{n}: elektrik və dövrələr · {n} səviyyə
+KS{n} Matter, atoms, elements & compounds · {n} levels	KS{n}: вещество, атомы, элементы и соединения · уровней: {n}	KS{n}: maddə, atomlar, elementlər və birləşmələr · {n} səviyyə
+KS{n} Cells, skeleton, muscles & leaves · {n} levels	KS{n}: клетки, скелет, мышцы и листья · уровней: {n}	KS{n}: hüceyrələr, skelet, əzələlər və yarpaqlar · {n} səviyyə
+KS{n} Phonics, greetings, grammar & daily life · {n} levels	KS{n}: произношение, приветствия, грамматика и повседневная жизнь · уровней: {n}	KS{n}: tələffüz, salamlaşma, qrammatika və gündəlik həyat · {n} səviyyə
+{x} (Science)	{x} (естествознание)	{x} (təbiət elmləri)
+{x} (ICT)	{x} (информатика)	{x} (informatika)
+{x} (Physics)	{x} (физика)	{x} (fizika)
+{x} (Chemistry)	{x} (химия)	{x} (kimya)
+{x} (Biology)	{x} (биология)	{x} (biologiya)
+{x} (Spanish)	{x} (испанский)	{x} (ispan dili)
+Seen {n} min ago	Был(а) {n} мин назад	{n} dəq əvvəl görünüb
+Seen {n} h ago	Был(а) {n} ч назад	{n} saat əvvəl görünüb
+Seen {n} d ago	Был(а) {n} дн назад	{n} gün əvvəl görünüb
+Seen just now	Был(а) только что	İndicə görünüb
+– accuracy	– точность	– dəqiqlik
+Nothing flagged yet.	Пока ничего не отмечено.	Hələ heç nə qeyd olunmayıb.
+{n}/{n} levels cleared · {n}/{n} ★ · best scores: {x}	Пройдено уровней: {n}/{n} · {n}/{n} ★ · лучшие результаты: {x}	{n}/{n} səviyyə keçilib · {n}/{n} ★ · ən yaxşı nəticələr: {x}
+Topic {n} {x}	Тема {n}: {x}	Mövzu {n}: {x}
+Plant cells	Растительные клетки	Bitki hüceyrələri
+Animal cells	Животные клетки	Heyvan hüceyrələri
+Specialised cells	Специализированные клетки	İxtisaslaşmış hüceyrələr

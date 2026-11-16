@@ -42,7 +42,7 @@ async function signup(p,u){await p.click('text=Sign up').catch(()=>{});await p.f
  await pa.evaluate(()=>go('friends'));await pa.waitForTimeout(900);ok((await pa.evaluate(()=>document.querySelectorAll('[data-rm]').length))===1,'now friends');await pa.screenshot({path:O+SH+'_friends_list.png'});
  // admin gift
  const pc=await newp(b);await pc.click('text=Sign in').catch(()=>{});await pc.evaluate(()=>{AUTHTAB='in'});
- const r=await pc.evaluate(async([u,pw])=>{const d=await NET.call('/api/login',{method:'POST',body:{username:u,password:pw}});NET.adopt(d);go('admin');return d.user.admin},[process.env.ADMIN_USER||'boss',process.env.ADMIN_PASS||'secretpass1']);ok(r,'admin signed in');await pc.waitForTimeout(800);
+ const r=await pc.evaluate(async([u,pw])=>{const d=await NET.call('/api/login',{method:'POST',body:{username:u,password:pw}});NET.adopt(d);go('admin');setTimeout(()=>typeof setLang==='function'&&setLang('en'),30);return d.user.admin},[process.env.ADMIN_USER||'boss',process.env.ADMIN_PASS||'secretpass1']);ok(r,'admin signed in');await pc.waitForTimeout(800);
  await pc.evaluate(id=>playerDetail(id),aid);await pc.waitForTimeout(1500);ok(!!(await pc.$('#admGift')),'admin sees Give coins');
  await pc.fill('#agN','25');await pc.fill('#agNote','Great work!');await pc.click('#agGo');await pc.waitForTimeout(800);await pc.screenshot({path:O+SH+'_admin_gift.png'});
  ok(/Sent 25/.test(await pc.evaluate(()=>document.querySelector('#agMsg').textContent)),'gift sent');
