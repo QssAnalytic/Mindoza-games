@@ -8,9 +8,10 @@ Railway functions are small single-file Bun servers with a size limit. Because o
 | aq-part2 … aq-part5 | Pieces 2-5 of the core page | `part.tsx` |
 | aq-part6 … aq-part9 | KS3 add-on (Physics, Chemistry, Biology, Spanish) as JSON `{css, js}` | `part.tsx` |
 | aq-patch | Latest updates as JSON `{js, css}`: hats, trails, drag, Vault Game, gifts, friends, admin coin and look tools, side-by-side subjects | `patch.tsx` |
+| aq-patch → aq-ovl1 + aq-ovl2 | Overlay: languages (EN/RU/AZ) and side navigation as JSON `{js, css}`. aq-ovl1 joins in aq-ovl2's piece, checks the SHA and serves it. Build it with `node deploy/build-overlay.js`. | `build-overlay.js` |
 | aq-api | API server | `../api/api.ts` |
 
-`PATCH_JS` on the main service currently holds only a small loader. The loader fetches the patch from aq-patch and runs it. `PATCH_CSS` is blank.
+`PATCH_JS` on the main service holds a small loader. The loader fetches the patch from aq-patch, then the overlay from aq-ovl1, and runs both. `PATCH_CSS` is blank.
 
 The data lines were removed from the files in this folder. The exact decoded contents of every layer are in `../reference/live-2026-11-06/`.
 

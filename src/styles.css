@@ -4401,3 +4401,89 @@ svg:nth-of-type(2n) .cf-eye {
 html[lang=ru]{--f-display:"Russo One","Nunito","Arial Black",system-ui,sans-serif;--f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
 html[lang=az]{--f-display:"Russo One","Nunito","Arial Black",system-ui,sans-serif}
 @media(max-width:600px){.langpick select{padding:6px 22px 6px 9px;font-size:12px}}
+
+/* ==== Side navigation ==== */
+body.has-nav{--navw:288px;padding-left:var(--navw);transition:padding-left .2s ease}
+body.has-nav.nav-closed{--navw:64px}
+.sidenav{position:fixed;left:0;top:0;bottom:0;width:var(--navw,288px);z-index:20;background:var(--surface);border-right:2px solid var(--line);display:flex;flex-direction:column;transition:width .2s ease,transform .2s ease;overflow:hidden}
+.nv-head{display:flex;align-items:center;gap:10px;padding:12px 14px 8px;min-height:58px}
+.nv-toggle,.nav-topbtn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer;flex:none}
+.nv-toggle:hover,.nav-topbtn:hover{background:var(--surface2);color:var(--ink)}
+.nv-toggle:focus-visible,.nav-topbtn:focus-visible,.sidenav button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.nv-title{font:700 15px var(--f-body);color:var(--ink);white-space:nowrap}
+.nv-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 12px 24px;scrollbar-width:thin}
+.nv-score{background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:12px 12px 10px;margin:2px 0 12px}
+.nv-score .eyebrow{margin:0 0 2px}
+.nv-big{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.nv-big b{font:800 28px var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.nv-big span{color:var(--muted);font-size:13px;font-weight:700}
+.nv-sub{margin:6px 0 4px;font-size:12.5px;color:var(--muted);font-weight:700}
+.nv-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted)}
+.nv-legend span{display:inline-flex;align-items:center;gap:4px}
+.nv-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.nb-bar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:var(--line);gap:1.5px}
+.nb-seg{min-width:4px}
+.nb-mastered{background:#E9A800}
+.nb-cleared{background:#0E9F66}
+.nb-progress{background:#5B8DEF}
+.nb-todo{background:var(--line)}
+.nv-legend .nb-todo{background:var(--line);outline:1px solid var(--muted);outline-offset:-1px}
+.nv-grade{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.nv-grade select{font:700 13px var(--f-body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:5px 8px}
+.nv-tree,.nv-games,.nv-levels{list-style:none;margin:0;padding:0}
+.nv-cls{margin-bottom:4px}
+.nv-clsbtn{display:flex;align-items:center;gap:6px;width:100%;border:0;background:transparent;padding:7px 6px;border-radius:9px;font:800 12px var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);cursor:pointer;text-align:left}
+.nv-clsbtn:hover{background:var(--surface2);color:var(--ink)}
+.nv-chev{transition:transform .15s ease;flex:none}
+[aria-expanded=true]>.nv-chev,[aria-expanded=true] .nv-chev{transform:rotate(90deg)}
+.nv-game{margin:2px 0 6px 6px;padding:4px 6px 8px;border-radius:12px;border:1.5px solid transparent}
+.nv-game.on{background:var(--surface2);border-color:var(--line)}
+.nv-grow{display:flex;align-items:center;gap:2px}
+.nv-tog{width:24px;height:28px;border:0;background:transparent;color:var(--muted);border-radius:7px;cursor:pointer;display:grid;place-items:center;flex:none}
+.nv-tog:hover{background:var(--surface2);color:var(--ink)}
+.nv-gname{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:5px 6px;border-radius:8px;cursor:pointer;font:700 14px var(--f-body);color:var(--ink);text-align:left}
+.nv-gname:hover{background:var(--surface2)}
+.nv-dot{width:10px;height:10px;border-radius:50%;background:var(--gc);flex:none}
+.nv-gt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nv-game .nb-bar{margin:3px 4px 0 32px;height:7px}
+.nv-levels{margin:8px 0 0 26px;border-left:2px solid var(--line);padding-left:6px}
+.nv-lv{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:5px 6px;border-radius:8px;cursor:pointer;font:600 13px var(--f-body);color:var(--ink);text-align:left}
+.nv-lv:hover{background:var(--surface2)}
+.nv-lv.locked{color:var(--muted);cursor:default}
+.nv-ln{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;background:var(--line);color:var(--muted)}
+.nv-lv.st-mastered .nv-ln{background:#E9A800;color:#fff}
+.nv-lv.st-cleared .nv-ln{background:#0E9F66;color:#fff}
+.nv-lv.st-progress .nv-ln{background:#5B8DEF;color:#fff}
+.nv-lt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-lock{font-size:11px;opacity:.7}
+.nv-empty{color:var(--muted);font-size:13px;margin:8px 6px}
+.nv-all{margin:10px 6px 0;width:calc(100% - 12px);border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px;font:700 13px var(--f-body);color:var(--ink);cursor:pointer}
+.nv-all:hover{border-color:var(--accent)}
+.nv-rail{display:none;flex-direction:column;align-items:center;gap:8px;padding:8px 0}
+.nv-railbtn{width:40px;height:40px;border-radius:12px;border:2px solid var(--gc);background:var(--surface);color:var(--ink);font:800 12px var(--f-body);cursor:pointer;text-transform:uppercase}
+.nv-railbtn:hover{background:var(--surface2)}
+body.nav-closed .nv-body,body.nav-closed .nv-title{display:none}
+body.nav-closed .nv-rail{display:flex}
+body.nav-closed .nv-head{justify-content:center;padding-inline:0}
+.nav-topbtn{display:none;margin-right:4px}
+/* while a game is open the sidebar lists the games, so the game list in the top bar is hidden */
+body.has-nav.in-game .gamebar{display:none}
+@media(max-width:900px){
+ body.has-nav,body.has-nav.nav-closed{padding-left:0;--navw:300px}
+ .sidenav{width:min(86vw,320px);transform:translateX(-102%);box-shadow:none}
+ body.has-nav:not(.nav-closed) .sidenav{transform:none;box-shadow:0 0 0 100vmax rgba(20,16,30,.35)}
+ body.nav-closed .nv-body,body.nav-closed .nv-title{display:revert}
+ body.nav-closed .nv-rail{display:none}
+ .nav-topbtn{display:inline-grid}
+ body.has-nav .gamebar{display:none}
+}
+@media(prefers-reduced-motion:reduce){body.has-nav,.sidenav{transition:none}}
+/* with the sidebar open the top bar is narrower: show icons only on its buttons (names stay for screen readers) */
+@media(min-width:901px) and (max-width:1640px){
+ body.has-nav:not(.nav-closed) .top .navb>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ body.has-nav:not(.nav-closed) .top .navb{padding:6px 9px}
+}
+@media(min-width:901px) and (max-width:1240px){
+ body.has-nav.nav-closed .top .navb>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}

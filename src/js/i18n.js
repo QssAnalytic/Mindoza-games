@@ -216,14 +216,19 @@ renderTop = ((orig) =>
     $("#langSel", top).onchange = (e) => setLang(e.target.value);
   })(renderTop);
 
-/* A language saved with the account wins over this browser's choice when someone signs in */
+/* On sign-in: a language picked on this device wins; a new device takes the language saved with the account */
 hydrate = ((orig) =>
   function () {
     const r = orig.apply(this, arguments);
     try {
       const v = r && r.settings && r.settings.lang;
-      if (v && v !== LANG && LANGS.some((l) => l[0] === v)) setTimeout(() => setLang(v), 0);
-      else if (r && r.settings && !v) r.settings.lang = LANG;
+      let chosenHere = false;
+      try {
+        chosenHere = !!localStorage.getItem("mz_lang");
+      } catch (e) {}
+      // a language picked on this device wins; otherwise use the one saved with the account
+      if (!chosenHere && v && v !== LANG && LANGS.some((l) => l[0] === v)) setTimeout(() => setLang(v), 0);
+      else if (r && r.settings) r.settings.lang = LANG;
     } catch (e) {}
     return r;
   })(hydrate);

@@ -633,3 +633,24 @@ Topic {n} {x}	Тема {n}: {x}	Mövzu {n}: {x}
 Plant cells	Растительные клетки	Bitki hüceyrələri
 Animal cells	Животные клетки	Heyvan hüceyrələri
 Specialised cells	Специализированные клетки	İxtisaslaşmış hüceyrələr
+# ---- side navigation ----
+Classes	Предметы	Fənlər
+Classes and games	Предметы и игры	Fənlər və oyunlar
+Close sidebar	Закрыть боковую панель	Yan paneli bağla
+Open sidebar	Открыть боковую панель	Yan paneli aç
+Your overall score	Твой общий счёт	Ümumi xalın
+points	очков	xal
+All games: {n} of {n} cleared	Все игры: пройдено {n} из {n}	Bütün oyunlar: {n2}-dən {n1} keçilib
+{x}: {n} of {n} cleared	{x}: пройдено {n} из {n}	{x}: {n2}-dən {n1} keçilib
+{n} of {n} levels cleared · {n}%	Пройдено уровней: {n} из {n} · {n}%	{n2} səviyyədən {n1} keçilib · {n3}%
+Mastered (3 stars)	Освоено (3 звезды)	Mənimsənilib (3 ulduz)
+Mastered (3 stars): {n}	Освоено (3 звезды): {n}	Mənimsənilib (3 ulduz): {n}
+Cleared (1–2 stars)	Пройдено (1–2 звезды)	Keçilib (1–2 ulduz)
+Cleared (1–2 stars): {n}	Пройдено (1–2 звезды): {n}	Keçilib (1–2 ulduz): {n}
+In progress	В процессе	Davam edir
+In progress: {n}	В процессе: {n}	Davam edir: {n}
+Not started	Не начато	Başlanmayıb
+Not started: {n}	Не начато: {n}	Başlanmayıb: {n}
+Show levels: {x}	Показать уровни: {x}	Səviyyələri göstər: {x}
+Grade {n} games are coming soon	Игры для {n} класса скоро появятся	{n}-ci sinif oyunları tezliklə gələcək
+Clear the previous level first	Сначала пройди предыдущий уровень	Əvvəlcə əvvəlki səviyyəni keç

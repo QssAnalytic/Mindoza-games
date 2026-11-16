@@ -32,6 +32,7 @@ JS_FILES = [
     "ks3_bio.js",   # KS3 Biology levels
     "ks3_spa.js",   # KS3 Spanish levels
     "fun.js",       # hats, trails, drag, Vault Game, gifts, friends, admin coin/look tools
+    "nav.js",       # side navigation: classes > games > levels, score, progress bars
     "i18n.js",      # English / Russian / Azerbaijani: language picker and on-screen translation
 ]
 

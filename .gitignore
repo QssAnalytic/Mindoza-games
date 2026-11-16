@@ -1,4 +1,5 @@
 dist/
 node_modules/
 tests/shots/
+deploy/out/
 .DS_Store
