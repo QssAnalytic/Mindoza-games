@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basat Təpəgözün oğurladığı rəqəmləri xilas edir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a bedtime picture book that is also a game — warm, funny, big and readable.
+   IDEA: an open picture book: the painting on the left page, the words on the right page.
+   PICTURE: full-bleed cinematic illustration filling the left page, slow drift on each turn.
+   COLOUR and TYPE: paper cream + ink navy, coral for sounds, gold for the refrain; Fredoka titles, Atkinson body, Lilita One sound words.
+   LAYOUT: 100% of the screen; art | story column; stacks art-over-words on phones. */
+:root{color-scheme:light dark;
+ --paper:light-dark(#FFF8EE,#1B1E33);--ink:light-dark(#1F2340,#F6EEDF);--soft:light-dark(#5A5E78,#B9B6C9);
+ --coral:light-dark(#B8443D,#FF8A7A);--gold:#FFD66B;--line:light-dark(#1F2340,#F6EEDF);--track:light-dark(#E6D9C8,#3A3E5C);
+ --note:light-dark(#E7F6F2,#173A34);--noteInk:light-dark(#1F6F5C,#8FE0C9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0E1022;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden}
+.book{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,31vw,560px)}
+.art{position:relative;overflow:hidden;background:#0E1022}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.art img.on{opacity:1;animation:drift 14s ease-out forwards}
+@keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}
+.art::after{content:"";position:absolute;top:0;right:0;width:46px;height:100%;background:linear-gradient(90deg,transparent,rgba(20,14,8,.32));pointer-events:none}
+.top{position:absolute;top:20px;left:20px;right:20px;display:flex;gap:10px;justify-content:space-between;z-index:3;flex-wrap:wrap}
+.top div{display:flex;gap:10px}
+.btn{font:800 15px/1 Fredoka,system-ui,sans-serif;letter-spacing:.01em;min-height:44px;padding:0 18px;border-radius:14px;border:3px solid #1F2340;background:#FFF8EE;color:#1F2340;box-shadow:3px 3px 0 #1F2340;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #1F2340}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1F2340}
+.btn.ghost{background:rgba(20,22,45,.55);color:#fff;border-color:transparent;box-shadow:none;backdrop-filter:blur(6px)}
+.btn.go{background:var(--coral);color:#fff;border-color:var(--line);box-shadow:3px 3px 0 var(--line);font-size:17px;padding:0 22px}
+.btn[aria-pressed=true]{background:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.page{background:var(--paper);display:flex;flex-direction:column;padding:clamp(28px,4.2vh,56px) clamp(26px,2.8vw,52px) 28px;overflow-y:auto;position:relative}
+.chip{align-self:flex-start;font:700 13px/1 Fredoka,sans-serif;letter-spacing:.06em;color:#1F2340;background:var(--gold);border:3px solid #1F2340;border-radius:999px;padding:8px 14px;margin-bottom:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}
+.head .chip{margin-bottom:0}
+.gauge{display:flex;flex-direction:column;gap:3px;background:#1F2340;border-radius:12px;padding:6px;flex:none}
+.gauge span{font:700 13px/1 Fredoka,sans-serif;color:#8C90B0;width:36px;height:22px;display:grid;place-items:center;border-radius:6px;transition:.4s}
+.gauge span.on{background:var(--gold);color:#1F2340;transform:scale(1.12)}
+.gauge[hidden]{display:none}
+.story{display:flex;flex-direction:column;gap:18px;flex:1}
+.story>*{margin:0;opacity:0;transform:translateY(10px);animation:in .5s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+h1{font:700 clamp(38px,4.2vw,64px)/1.02 Fredoka,sans-serif;text-wrap:balance;letter-spacing:-.01em}
+h2{font:700 clamp(32px,3vw,46px)/1.05 Fredoka,sans-serif;text-wrap:balance}
+.p{font-size:clamp(20px,1.65vw,27px);line-height:1.45}
+.b{font-weight:700}
+.q{color:var(--coral);font-weight:700;font-size:clamp(22px,1.9vw,30px);line-height:1.3}
+.say{font-weight:700;font-size:clamp(24px,2.1vw,34px);line-height:1.3}
+.sfx{font:400 clamp(54px,5.4vw,88px)/1 "Lilita One",sans-serif;color:var(--coral);-webkit-text-stroke:2px var(--line);paint-order:stroke fill;letter-spacing:.02em;transform-origin:left center}
+.story .sfx{animation:pop .55s cubic-bezier(.2,1.7,.4,1) forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+.refrain{align-self:flex-start;background:#1F2340;color:var(--gold);font-weight:700;font-size:clamp(20px,1.7vw,27px);border-radius:16px;padding:12px 20px;box-shadow:4px 4px 0 var(--coral)}
+.note{background:var(--note);border:2px solid var(--noteInk);border-radius:16px;padding:14px 18px}
+.note small{display:block;font:700 12px/1 Fredoka,sans-serif;letter-spacing:.08em;color:var(--noteInk);margin-bottom:6px}
+.note span{font-weight:700;font-size:clamp(18px,1.4vw,22px)}
+.lede{color:var(--soft);font-size:clamp(19px,1.5vw,24px)}
+.nav{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.round{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--paper);color:var(--ink);font:800 24px/1 Fredoka,sans-serif;cursor:pointer;flex:none}
+.round:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex:1;min-width:120px;align-items:center}
+.dots button{flex:1;height:10px;border-radius:6px;border:0;background:var(--track);cursor:pointer;padding:0;max-width:34px}
+.dots button.done{background:var(--coral)}
+.dots button.now{background:var(--coral);flex:2.2;max-width:60px}
+.turn{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
+.count{font:700 13px/1 Fredoka,sans-serif;color:var(--soft);width:100%}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:#1F2340;color:#FFF8EE;padding:14px 20px;border-radius:14px;font-weight:700;transition:.3s;z-index:9;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* full-picture cover: all words live on the illustration */
+.cover{position:fixed;inset:0;background:#120E1C;display:none;place-items:center;overflow:hidden}
+body.is-full .book{display:none}.cover.on{display:grid}
+.cover::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(28px) brightness(.45)}
+.stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 14s ease-out forwards}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ov{position:absolute}
+.ttl{left:3%;top:3%;width:35%;margin:0;font:700 4.1cqw/1.02 Fredoka,sans-serif;color:#FFF6E0;text-shadow:0 .25cqw 0 #3B1F0E,0 0 1.4cqw rgba(30,10,0,.55);letter-spacing:-.01em}
+.ttl em{font-style:normal;color:#FFD66B}
+.lede{left:2.2%;top:38%;width:19.5%;background:rgba(255,246,224,.94);color:#2A1A10;border:.22cqw solid #3B1F0E;border-radius:1.1cqw;padding:1.1cqw 1.2cqw;font:700 1.42cqw/1.38 "Atkinson Hyperlegible",sans-serif;box-shadow:.35cqw .35cqw 0 #3B1F0E;margin:0}
+.tag{background:#FFF6E0;color:#2A1A10;border:.2cqw solid #2A1A10;border-radius:.9cqw;padding:.55cqw .9cqw;font:700 1.35cqw/1.15 Fredoka,sans-serif;box-shadow:.3cqw .3cqw 0 #2A1A10;white-space:nowrap}
+.tag small{display:block;font:700 .95cqw/1.2 "Atkinson Hyperlegible",sans-serif;color:#6B4A30;white-space:normal}
+.tag.giant{background:#FFD9D2;border-color:#5A1410;box-shadow:.3cqw .3cqw 0 #5A1410;color:#5A1410}
+.tag.ground{background:#FFD66B}
+.brace{left:79.6%;width:17.5%;color:#FFF6E0;font:700 1.75cqw/1.15 Fredoka,sans-serif;text-shadow:0 .2cqw 0 #000,0 0 1cqw #000}
+.brace.up b{color:#B7F0A8}
+.brace b{display:block;font-size:4.2cqw;line-height:1;color:#7FD3FF}
+.fl{left:49.9%;transform:translate(-50%,-50%);min-width:3.3cqw;height:2.5cqw;padding:0 .5cqw;display:grid;place-items:center;border-radius:.7cqw;font:700 1.6cqw/1 Fredoka,sans-serif;border:.2cqw solid #10142B;box-shadow:0 0 1.2cqw rgba(0,0,0,.6)}
+.fl.up{background:#B7F0A8;color:#10301A}.fl.zero{background:#FFD66B;color:#2A1A10;font-size:1.8cqw}.fl.down{background:#1F2D6B;color:#CFE6FF;border-color:#9CC8FF}
+.ctl{right:1.6%;top:2.4%;display:flex;gap:.8cqw}
+.cbtn{font:800 1.2cqw/1 Fredoka,sans-serif;min-height:44px;padding:0 1.3cqw;border-radius:1cqw;border:.2cqw solid #2A1A10;background:#FFF6E0;color:#2A1A10;box-shadow:.25cqw .25cqw 0 #2A1A10;cursor:pointer}
+.open{left:2.2%;top:83%;font:800 1.7cqw/1 Fredoka,sans-serif;padding:1.1cqw 1.8cqw;border-radius:1.1cqw;background:#C4524B;color:#fff;border:.22cqw solid #2A1A10;box-shadow:.35cqw .35cqw 0 #2A1A10;cursor:pointer;animation:nudge 1.6s ease-in-out infinite}
+.hoard{position:absolute;inset:0;pointer-events:none}
+.hoard span{position:absolute;font:700 2cqw/1 Fredoka,sans-serif;-webkit-text-stroke:.08cqw #2A1A10;text-shadow:0 0 .6cqw currentColor,0 0 1.4cqw rgba(255,214,107,.6);opacity:0;animation:in .5s ease forwards}
+@media (prefers-reduced-motion:reduce){.hoard span{opacity:1}}
+.sbox{margin:0;background:rgba(255,246,224,.95);color:#2A1A10;border:.22cqw solid #3B1F0E;border-radius:1.1cqw;padding:1cqw 1.2cqw;font:700 1.5cqw/1.35 "Atkinson Hyperlegible",sans-serif;box-shadow:.35cqw .35cqw 0 #3B1F0E}
+.sbox b{color:#B8443D}
+.bubble{background:#fff;color:#2A1A10;border:.22cqw solid #3B1F0E;border-radius:1.6cqw;padding:1cqw 1.2cqw;font:700 1.45cqw/1.35 "Atkinson Hyperlegible",sans-serif;font-style:italic;box-shadow:.35cqw .35cqw 0 #3B1F0E}
+.bubble::after{content:"";position:absolute;left:24%;bottom:-1.6cqw;border:1cqw solid transparent;border-top:1.6cqw solid #3B1F0E;border-bottom:0}
+.pgno{left:50%;bottom:3.2%;transform:translateX(-50%);font:700 1.05cqw/1 Fredoka,sans-serif;letter-spacing:.08em;color:#2A1A10;background:#FFD66B;border:.2cqw solid #2A1A10;border-radius:99px;padding:.6cqw 1.1cqw}
+.back{left:2.2%;bottom:3%;width:3.6cqw;min-width:44px;aspect-ratio:1;border-radius:50%;background:#FFF6E0;color:#2A1A10;border:.22cqw solid #2A1A10;font:800 2.2cqw/1 Fredoka,sans-serif;cursor:pointer}
+.poster .ttl{left:3%;top:3%;width:58%;font-size:3.7cqw;line-height:1.05}
+.poster .fl{left:51.6%;height:2.1cqw;min-width:2.8cqw;font-size:1.35cqw;border-radius:.6cqw}
+.poster .fl.zero{font-size:1.5cqw}
+.glows{position:absolute;inset:0;pointer-events:none}
+.glows g{fill:none;stroke:#FFE58A;stroke-width:3.5;opacity:0;animation:in .5s ease 1.2s forwards,shine 1.8s ease-in-out 1.2s infinite}
+@keyframes shine{0%,100%{filter:drop-shadow(0 0 3px #FFD65A) drop-shadow(0 0 6px rgba(255,214,90,.7))}50%{filter:drop-shadow(0 0 6px #FFE58A) drop-shadow(0 0 14px rgba(255,225,110,1))}}
+.num{overflow:visible}
+.num::before{content:attr(data-n);position:absolute;left:-1.3cqw;top:-1.3cqw;width:2.5cqw;height:2.5cqw;border-radius:50%;background:#C4524B;color:#fff;border:.2cqw solid #2A1A10;display:grid;place-items:center;font:800 1.35cqw/1 Fredoka,sans-serif;font-style:normal;box-shadow:.2cqw .2cqw 0 #2A1A10}
+@media (prefers-reduced-motion:reduce){.glows g{opacity:1}}
+.stage>.glows,.stage>.openlock{animation:drift 14s ease-out forwards}
+.panels.always{display:grid!important}
+.ansb{display:none}
+.stage.showans .ansb{display:block;animation:in .5s ease}
+.stage.showans .think{display:none}
+.wback{position:absolute;left:2.2%;bottom:3%;width:3.6cqw;min-width:44px;aspect-ratio:1;border-radius:50%;background:#FFF6E0;color:#2A1A10;border:.22cqw solid #2A1A10;font:800 2.2cqw/1 Fredoka,sans-serif;cursor:pointer}
+.think{margin-top:.6cqw;font:700 1.25cqw/1.2 Fredoka,sans-serif;color:#1F6F5C;font-style:italic}
+.bline{margin:.5cqw 0;font-size:1.35cqw;opacity:0;animation:in .5s ease forwards}
+.bqn{display:inline-grid;place-items:center;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#B8443D;color:#fff;font:800 1cqw/1 Fredoka,sans-serif}
+.bok{display:block;color:#1F6F5C;margin-left:2.3cqw}
+.battle .bq,.battle .modes{display:none!important}
+.hrt{animation:lose .4s ease forwards}
+@keyframes lose{to{color:#555;text-shadow:none;transform:scale(.7)}}
+.scrno{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;font:800 15px/1 Fredoka,sans-serif;color:#2A1A10;background:#FFD66B;border:2px solid #2A1A10;border-radius:99px;padding:7px 14px;box-shadow:2px 2px 0 #2A1A10;pointer-events:none}
+.battle.won .bq,.battle.won .modes{display:none!important}
+.pnl .sbox,.pnl .bubble{font-size:1.3cqw;padding:.8cqw 1cqw}
+.panels{position:absolute;inset:0;z-index:1;display:none;gap:.5cqw;background:#1a120b}
+.stage.solved .panels{display:grid;animation:panin .6s ease}
+.panels.n1{grid-template-columns:1fr}.panels.n2{grid-template-columns:1fr 1fr}.panels.n3{grid-template-columns:1fr 1fr 1fr}
+@keyframes panin{from{opacity:0}to{opacity:1}}
+.pnl{position:relative;overflow:hidden}
+.pnl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 14s ease-out forwards}
+.pbadge{position:absolute;right:6%;top:46%;font:800 2.6cqw/1 Fredoka,sans-serif;color:#fff;background:#3FBF5A;border:.25cqw solid #10301A;border-radius:50%;width:5.2cqw;height:5.2cqw;display:grid;place-items:center;box-shadow:0 0 2cqw #7CFF8A;animation:popin .6s cubic-bezier(.2,1.7,.4,1) .8s both}
+.minip{left:6.6%!important;bottom:3%!important;transform:none!important;z-index:3}
+.pgno{left:6.6%!important;bottom:9.2%!important;transform:none!important;z-index:3}
+.stage.bpage .bhead{left:6.6%!important;bottom:15%!important;transform:none!important;z-index:3}
+.back,.open,.ctl{z-index:3}
+.opennow{margin-left:.6cqw;font:800 1.3cqw/1 Fredoka,sans-serif;min-height:36px;padding:.4cqw 1cqw;border-radius:.7cqw;background:#3FBF5A;color:#fff;border:.2cqw solid #2A1A10;cursor:pointer}
+.bsays{margin-top:.6cqw;font:800 1.4cqw/1.2 Fredoka,sans-serif;color:#1F6F5C;animation:in .4s ease}
+.ans.pick{animation:pick .6s ease 2;outline:.3cqw solid #3FBF5A;outline-offset:.2cqw}
+@keyframes pick{50%{transform:scale(1.15)}}
+.winov{position:absolute;inset:0;z-index:30;display:none;overflow:hidden;background:#000}
+.stage.win .winov{display:block;animation:winin .5s ease}
+@keyframes winin{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.winov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 8s ease-out forwards}
+.wban{position:absolute;left:50%;top:4%;transform:translateX(-50%);text-align:center;background:rgba(42,26,16,.82);border:.3cqw solid #FFD66B;border-radius:1.6cqw;padding:1cqw 2.4cqw;box-shadow:0 0 3cqw rgba(255,214,90,.7)}
+.wban b{display:block;font:400 5cqw/1 "Lilita One",sans-serif;color:#FFD66B;-webkit-text-stroke:.2cqw #2A1A10;paint-order:stroke fill;letter-spacing:.03em;animation:pop .6s cubic-bezier(.2,1.7,.4,1) .2s both}
+.wban span{display:block;margin-top:.5cqw;font:700 1.6cqw/1.2 Fredoka,sans-serif;color:#fff}
+.wgo{position:absolute;right:2.2%;bottom:3%;font:800 2cqw/1 Fredoka,sans-serif;min-height:44px;padding:1.1cqw 2.4cqw;border-radius:1.2cqw;background:#3FBF5A;color:#fff;border:.25cqw solid #2A1A10;box-shadow:.35cqw .35cqw 0 #2A1A10;cursor:pointer;animation:nudge 1.4s ease-in-out infinite}
+.conf i{position:absolute;top:-4%;width:.9cqw;height:1.4cqw;border-radius:.2cqw;animation:fall 2.8s linear infinite}
+@keyframes fall{to{transform:translateY(60cqw) rotate(540deg)}}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+.sbox b,.mm b,.bqt b{white-space:nowrap}
+.stage.solved .ov.num:not(.after){display:none}
+.qlab{font:700 1cqw/1 Fredoka,sans-serif;letter-spacing:.1em;color:#fff;background:#B8443D;display:table;padding:.35cqw .7cqw;border-radius:.5cqw;margin:0 0 .6cqw 1.4cqw}
+.modes{display:flex;gap:.7cqw;margin-top:.8cqw;flex-wrap:wrap}
+.mode{font:800 1.3cqw/1.1 Fredoka,sans-serif;min-height:44px;padding:.6cqw 1.1cqw;border-radius:.9cqw;border:.22cqw solid #2A1A10;box-shadow:.25cqw .25cqw 0 #2A1A10;cursor:pointer}
+.mode.me{background:#FFD66B;color:#2A1A10}
+.mode.bas{background:#C4524B;color:#fff}
+.stage .quiz:not(.self) .ansrow,.stage .battle:not(.self):not(.auto) .bq{display:none!important}
+.quiz.self .modes,.battle.self .modes{display:none}
+.quiz.self .ansrow{display:flex}
+.battle.self .bq.on,.battle.auto .bq.on{display:block}
+.battle.auto .modes{display:none}
+.stage.bpage{animation:turnp .7s ease}
+@keyframes turnp{0%{filter:brightness(1)}40%{filter:brightness(2.2) blur(2px)}100%{filter:none}}
+.stage.bpage .ov.num:not(.after),.stage.bpage .ov.sfxo:not(.after){display:none}
+.bhead{display:none}
+.stage.bpage .bhead{display:block;left:50%;top:auto!important;bottom:14.5%;height:auto;transform:translateX(-50%);font:700 1.3cqw/1 Fredoka,sans-serif;letter-spacing:.06em;color:#2A1A10;background:#FFD66B;border:.22cqw solid #2A1A10;border-radius:99px;padding:.7cqw 1.4cqw;box-shadow:.25cqw .25cqw 0 #2A1A10;white-space:nowrap}
+.minip{left:50%;bottom:8.6%;transform:translateX(-50%);flex-direction:row!important}
+.stage .img2{opacity:0;transition:opacity 1.2s ease .3s}
+.stage.solved .img2{opacity:1}
+.battle .bq{display:none}.battle .bq.on{display:block}
+.bqh{font:700 1cqw/1 Fredoka,sans-serif;letter-spacing:.08em;color:#B8443D;margin-bottom:.4cqw}
+.bqt{font-size:1.6cqw}
+.bans{font:800 1.7cqw/1 Fredoka,sans-serif;min-height:44px;padding:.5cqw 1.4cqw;border-radius:.9cqw;border:.22cqw solid #2A1A10;background:#FFD66B;color:#2A1A10;box-shadow:.25cqw .25cqw 0 #2A1A10;cursor:pointer}
+.bans.yes{background:#B7F0A8;transform:scale(1.08)}
+.bans.no{background:#FFB3A8;animation:shake .4s}
+.battle .bq.wrong .hint{display:block}
+.stage.solved .battle,.stage.solved .hearts{display:none}
+.hearts{display:flex;gap:.6cqw;background:rgba(42,26,16,.75);border:.2cqw solid #FFD66B;border-radius:99px;padding:.5cqw 1.1cqw}
+.hrt{font-size:2.4cqw;line-height:1;color:#FF4D5E;text-shadow:0 0 .8cqw rgba(255,77,94,.8);transition:.4s}
+.hrt.lost{color:#555;text-shadow:none;transform:scale(.7)}
+.arrowfx{position:absolute;left:22%;top:48%;width:8cqw;height:.5cqw;background:linear-gradient(90deg,transparent,#FFE58A 30%,#fff);border-radius:99px;box-shadow:0 0 1.2cqw #FFD65A;opacity:0;pointer-events:none}
+.arrowfx.fly{animation:fly .55s ease-in forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0)}100%{opacity:1;transform:translate(42cqw,-14cqw)}}
+.hitfx{position:absolute;left:66%;top:18%;font:400 4cqw/1 "Lilita One",sans-serif;color:#FFD66B;-webkit-text-stroke:.2cqw #2A1A10;paint-order:stroke fill;animation:hit .8s ease-out forwards;pointer-events:none}
+@keyframes hit{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1) translateY(-3cqw)}}
+
+.lkg g{stroke:#7FD3FF}
+.stage.solved .lkg g{stroke:#B7F0A8;filter:drop-shadow(0 0 8px #7CFF8A)}
+.openlock{position:absolute;width:4.5cqw;height:4.5cqw;margin:-2.25cqw 0 0 -2.25cqw;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 0 1.5cqw #7CFF8A}
+.openlock svg{width:3.2cqw;height:3.2cqw}
+.stage.solved .openlock{animation:popin .6s cubic-bezier(.2,1.7,.4,1) .4s both}
+@keyframes popin{from{transform:scale(0)}to{transform:scale(1)}}
+.minip{display:flex;flex-direction:column;gap:.35cqw;background:#3B2A1A;border:.2cqw solid #FFD66B;border-radius:.8cqw;padding:.45cqw}
+.pb{position:relative;width:3cqw;height:2.2cqw;border-radius:.5cqw;display:grid;place-items:center;font:700 1.15cqw/1 Fredoka,sans-serif;background:#1F2D6B;color:#CFE6FF}
+.pb.done{background:#5A5040;color:#E6DCC8}
+.pb.here{background:#FFD66B;color:#2A1A10}
+.pb .pl{position:absolute;right:-.7cqw;top:-.5cqw;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#2A1A10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11' fill='none' stroke='%23FFD66B' stroke-width='2.6'/%3E%3Crect x='4' y='10' width='16' height='12' rx='3' fill='%23FFD66B'/%3E%3C/svg%3E") center/70% no-repeat}
+.stage.solved .pb.unl{background:#3FBF5A;color:#fff;box-shadow:0 0 1cqw #7CFF8A;animation:popin .5s cubic-bezier(.2,1.7,.4,1) .3s both}
+.stage.solved .pb.unl .pl{display:none}
+.stage.answered .open.gated .go-on{display:inline}.stage.answered .open.gated .go-off{display:none}.stage.answered .open.gated{background:#C4524B;cursor:pointer}
+.open .go-off{display:none}
+.open.gated .go-on{display:none}.open.gated .go-off{display:inline}
+.open.gated{background:#8A8378;animation:none;cursor:not-allowed}
+.stage.solved .open.gated .go-on{display:inline}.stage.solved .open.gated .go-off{display:none}
+.stage.solved .open.gated{background:#C4524B;cursor:pointer;animation:nudge 1.6s ease-in-out infinite}
+.nudgeq{animation:shake .4s!important}
+.quiz .ansrow{display:flex;gap:.8cqw;margin-top:.7cqw}
+.ans{font:800 1.8cqw/1 Fredoka,sans-serif;min-height:44px;padding:.5cqw 1.6cqw;border-radius:.9cqw;border:.22cqw solid #2A1A10;background:#7FD3FF;color:#10142B;box-shadow:.25cqw .25cqw 0 #2A1A10;cursor:pointer}
+.ans:hover{transform:translate(-1px,-1px)}
+.ans.no{background:#FFB3A8;animation:shake .4s}
+.ans.yes{background:#B7F0A8}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{display:none;margin-top:.6cqw;font:700 1.2cqw/1.3 "Atkinson Hyperlegible",sans-serif;color:#B8443D}
+.quiz.wrong .hint{display:block}
+.stage .after{visibility:hidden}
+.stage.solved .after{visibility:visible}
+.lock{position:absolute;width:2.6cqw;height:2.6cqw;margin:-1.3cqw 0 0 -1.3cqw;border-radius:50%;background:#2A1A10;display:grid;place-items:center;box-shadow:0 0 .5cqw rgba(0,0,0,.8)}
+.lock svg{display:block;width:1.9cqw;height:1.9cqw}
+.sfxo{font:400 4.6cqw/1 "Lilita One",sans-serif;color:#FFD66B;-webkit-text-stroke:.25cqw #2A1A10;paint-order:stroke fill;transform:rotate(-4deg);text-shadow:.3cqw .3cqw 0 #2A1A10;white-space:nowrap}
+.mm{margin:0;background:rgba(231,246,242,.96);color:#123B30;border:.22cqw solid #1F6F5C;border-radius:1.1cqw;padding:.9cqw 1.2cqw;font:700 1.35cqw/1.35 "Atkinson Hyperlegible",sans-serif;box-shadow:.35cqw .35cqw 0 #1F6F5C}
+.mm small{display:block;margin-left:1.1cqw;font:700 .95cqw/1 Fredoka,sans-serif;letter-spacing:.08em;color:#1F6F5C;margin-bottom:.4cqw}
+.mm b{color:#0E5A47}
+.mm.num::before{background:#1F6F5C}
+.ov.pop{opacity:0;animation:in .6s ease forwards}
+@media (prefers-reduced-motion:reduce){.ov.pop{opacity:1}}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+ body{overflow:auto}
+ .book{position:static;display:block}
+ .art{aspect-ratio:16/10;width:100%}
+ .page{min-height:60vh;padding:26px 22px 24px}
+ .top{top:12px;left:12px;right:12px}
+ .btn{font-size:14px;padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.story>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<section class="cover" data-page="0" style="--bg:url(img/cover.jpg)" aria-label="Üz qabığı">
+ <div class="stage poster">
+  <img src="img/cover.jpg" alt="Movie-poster cover: Basat in a red shirt reading BASAT raises his fist; Alabaş the dog wears a blue vest reading ALABAŞ; the one-eyed giant Təpəgöz, his shirt reading TƏPƏGÖZ, hugs a sack spilling glowing numbers and maths signs. Behind them a cut-away mountain shows a lift with five floors above the ground and five below.">
+  <h1 class="ov ttl pop" style="animation-delay:.1s">Basat <em>Təpəgözün</em> oğurladığı rəqəmləri xilas edir</h1>
+  <span class="ov fl up pop" style="top:26.2%;animation-delay:0.50s">5</span><span class="ov fl up pop" style="top:32.2%;animation-delay:0.58s">4</span><span class="ov fl up pop" style="top:38%;animation-delay:0.66s">3</span><span class="ov fl up pop" style="top:44%;animation-delay:0.74s">2</span><span class="ov fl up pop" style="top:49.9%;animation-delay:0.82s">1</span><span class="ov fl zero pop" style="top:54.5%;animation-delay:0.90s">0</span><span class="ov fl down pop" style="top:61%;animation-delay:0.98s">−1</span><span class="ov fl down pop" style="top:67.6%;animation-delay:1.06s">−2</span><span class="ov fl down pop" style="top:73.5%;animation-delay:1.14s">−3</span><span class="ov fl down pop" style="top:80%;animation-delay:1.22s">−4</span><span class="ov fl down pop" style="top:88.6%;animation-delay:1.30s">−5</span>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="Basat Təpəgözün oğurladığı rəqəmləri xilas edir">Səsli oxu</button></div>
+  <button class="ov open" type="button" data-go="1" style="left:auto;right:2.2%;top:auto;bottom:3%">Kitabı aç ›</button>
+ </div>
+</section>
+<section class="cover" data-page="1" style="--bg:url(img/p2.jpg)" aria-label="Səhifə 2">
+ <div class="stage">
+  <img src="img/p2.jpg" alt="Village square: Basat, seen from behind in a red ARDA GÜLER football shirt with STOLEN stamped where the number should be, holds up a blank wristwatch. Alabaş chews bread. The clock tower and price tags are blank. Three grandmothers whisper and point at the mountain; a rusty lift with a DOWN arrow waits at its foot.">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="340" y="458" width="38" height="40" rx="5"/><rect x="393" y="466" width="32" height="48" rx="5"/><rect x="457" y="476" width="36" height="29" rx="5"/><rect x="527" y="478" width="31" height="32" rx="5"/><rect x="1298" y="459" width="61" height="35" rx="5"/><rect x="1438" y="469" width="41" height="67" rx="5"/><rect x="1538" y="440" width="47" height="80" rx="5"/><rect x="1335" y="631" width="38" height="47" rx="5"/><rect x="1405" y="677" width="40" height="66" rx="5"/><rect x="1527" y="667" width="49" height="86" rx="5"/><circle cx="458" cy="172" r="55"/><circle cx="940" cy="461" r="31"/><rect x="582" y="612" width="186" height="72" rx="10" transform="rotate(-17 675 648)"/></g></svg>
+  <svg viewBox="0 0 1600 900" aria-hidden="true">
+   <defs><marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFF6E0" stroke="#2A1A10" stroke-width="1.2"/></marker></defs>
+   <g fill="none" stroke-linecap="round"><path d="M1376 560 C 1450 500, 1450 320, 1395 245" stroke="#2A1A10" stroke-width="9"/><path d="M1376 560 C 1450 500, 1450 320, 1395 245" stroke="#FFF6E0" stroke-width="5" marker-end="url(#ah2)"/></g>
+  </svg>
+  <p class="ov sbox num pop" data-n="1" style="left:2.2%;top:3%;width:21%;animation-delay:.2s">Kənddə bütün saatlar boşalmışdı. Bütün qiymət etiketləri də. Hətta Basatın futbol köynəyindəki nömrə belə yox olmuşdu.</p>
+  <div class="ov bubble num pop" data-n="2" style="left:2.2%;top:30%;width:21%;animation-delay:.6s">“Təpəgöz,” deyə nənələr pıçıldaşdı, “o uca dağın içində yaşayır. Təpəgöz bütün rəqəmləri oğurlayıb dağda gizlətmişdi.”</div>
+  <p class="ov sbox num pop" data-n="3" style="left:63%;top:33%;width:22%;animation-delay:1s">Basat riyaziyyatı çox sevir. Ona görə qərara gəldi: <b>bütün rəqəmləri xilas edəcək</b> və onları kəndə qaytaracaq!</p>
+  <p class="ov sbox num pop" data-n="4" style="left:65%;top:58%;width:21%;animation-delay:1.4s">Dağın içinə yalnız köhnə, paslı bir liftlə getmək olardı. Basat və həmişə ac olan iti Alabaş o liftə tərəf getdilər.</p>
+  <div class="ov pgno pop" style="animation-delay:.1s">MƏRTƏBƏ 0 · KƏND</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="Kənddə bütün saatlar boşalmışdı. Bütün qiymət etiketləri də. Hətta Basatın futbol köynəyindəki nömrə belə yox olmuşdu. Təpəgöz, deyə nənələr pıçıldaşdı, o uca dağın içində yaşayır. Dağın içinə yalnız köhnə, paslı bir liftlə getmək olardı. Basat və həmişə ac olan iti Alabaş o liftə tərəf getdilər. Basat riyaziyyatı çox sevir. Ona görə qərara gəldi: bütün rəqəmləri xilas edəcək və onları kəndə qaytaracaq!">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="0" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="2" style="left:auto;right:2.2%;top:auto;bottom:3%">Növbəti ›</button>
+ </div>
+</section>
+<section class="cover" data-page="2" style="--bg:url(img/p3.jpg)" aria-label="Səhifə 3">
+ <div class="stage">
+  <img src="img/p3.jpg" alt="Liftin düymələri 5-dən −5-ə qədərdir. −2, −3, −4, −5 düymələri kilidlidir. Basat −1 düyməsini basır, Alabaş onun ayağından yapışıb." loading="lazy">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g><circle cx="1465" cy="510" r="37"/></g></svg>
+    <p class="ov sbox num pop" data-n="1" style="left:2.2%;top:4%;width:30%;animation-delay:0.20s">Liftin düymələrində 5-dən −5-ə qədər rəqəmlər var idi. Yuxarıda heç nə yox idi — rəqəmlərin parıltısı aşağıdan, yerin altından gəlirdi.</p>
+  <div class="ov bubble num pop" data-n="2" style="left:2.2%;top:27%;width:30%;animation-delay:0.55s">“Rəqəmlər dağın ən dibindədir,” dedi Basat. “Amma −2, −3, −4, −5 düymələri kilidlidir. Yalnız <b>−1</b> işləyir!”</div>
+  <p class="ov sbox num pop" data-n="3" style="left:2.2%;top:51%;width:22%;animation-delay:0.90s">Basat −1-i basdı.</p>
+  <div class="ov sfxo pop" style="left:3%;top:62%;animation-delay:1.25s">CIRRR… DİNG!</div>
+  <span class="lock" style="left:93.9%;top:66.5%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#FFD66B" stroke-width="2.6"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#FFD66B"/><circle cx="12" cy="16" r="2" fill="#2A1A10"/></svg></span>
+  <span class="lock" style="left:94.1%;top:73.7%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#FFD66B" stroke-width="2.6"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#FFD66B"/><circle cx="12" cy="16" r="2" fill="#2A1A10"/></svg></span>
+  <span class="lock" style="left:94.1%;top:80.8%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#FFD66B" stroke-width="2.6"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#FFD66B"/><circle cx="12" cy="16" r="2" fill="#2A1A10"/></svg></span>
+  <span class="lock" style="left:94.1%;top:88.1%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#FFD66B" stroke-width="2.6"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#FFD66B"/><circle cx="12" cy="16" r="2" fill="#2A1A10"/></svg></span>
+  <div class="ov pgno pop" style="animation-delay:.1s">LİFT</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="Liftin düymələrində 5-dən −5-ə qədər rəqəmlər var idi. Yuxarıda heç nə yox idi — rəqəmlərin parıltısı aşağıdan, yerin altından gəlirdi. “Rəqəmlər dağın ən dibindədir,” dedi Basat. “Amma −2, −3, −4, −5 düymələri kilidlidir. Yalnız −1 işləyir!” Basat −1-i basdı. CIRRR… DİNG!">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="1" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="3" style="left:auto;right:2.2%;top:auto;bottom:3%"><span class="go-on">Növbəti ›</span><span class="go-off">Əvvəlcə cavab ver</span></button>
+ </div>
+</section>
+<section class="cover" data-page="3" style="--bg:url(img/p4.jpg)" aria-label="Səhifə 4">
+ <div class="stage">
+  <img src="img/p4.jpg" alt="Lift qapısı buz otağına açılıb. Alabaşın dili dondurmaya ilişib. Basat termometrə baxıb fikirləşir; yanında buz içində donmuş kilid var. Tuneldə nəhəng bir göz parıldayır." loading="lazy">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="1339" y="2" width="172" height="487" rx="8"/><circle cx="1090" cy="210" r="47"/></g></svg>
+    <div class="panels n2"><div class="pnl"><img src="img/a4a.jpg" alt="" loading="lazy"><p class="ov sbox num pop after" data-n="4" style="left:44%;top:61%;width:54%">ŞAQQ! Buz əridi, kilid açıldı və liftdəki <b>−2</b> düyməsi yandı. Basat və Alabaş yenidən liftə mindilər.</p></div><div class="pnl"><img src="img/a4b.jpg" alt="" loading="lazy"><p class="ov sbox num pop after" data-n="5" style="left:8%;top:58%;width:84%">Tuneldə nəhəng bir göz qırpıldı. “Ho-ho! Gəlin görək, aşağıda nə edəcəksiniz!”</p><div class="ov mm num pop after" data-n="6" style="left:8%;top:75%;width:84%"><small>RİYAZİ SEHR</small>Sıfırdan kiçik ədədlərə <b>mənfi ədədlər</b> deyilir. Sıfırdan nə qədər aşağıdırsa, o qədər kiçik və soyuqdur: −5 < −1.</div></div></div>
+  <p class="ov sbox num pop" data-n="1" style="left:2.2%;top:3%;width:26%;animation-delay:0.20s">Lift qapısı açıldı — düz buz kimi soyuducu otağa! Alabaş dərhal dondurmanı yaladı. Dili ilişib qaldı.</p>
+  <div class="ov sbox num quiz pop" data-n="2" style="left:2.2%;top:22%;width:27%;animation-delay:0.55s"><div class="qlab">KİLİDİN SUALI</div>Divardakı termometrdə növbəti düymənin kilidi var idi: “Hansı daha soyuqdur: <b>−1</b>, yoxsa <b>−5</b>?”<div class="think">Basat bir az fikirləşdi…</div></div>
+  <div class="ov bubble num ansb" data-n="3" style="left:30%;top:24%;width:25%">“−5!” dedi Basat. “O, sıfırdan daha aşağıdadır.”</div>
+  <div class="winov" aria-live="assertive"><img src="img/w1.jpg" alt="Kilid açıldı! Basat və Alabaş sevinclə gülümsəyir." loading="lazy"><div class="conf"><i style="left:0%;animation-delay:0.00s;background:#FFD66B"></i><i style="left:37%;animation-delay:0.12s;background:#7FD3FF"></i><i style="left:74%;animation-delay:0.24s;background:#B7F0A8"></i><i style="left:11%;animation-delay:0.36s;background:#FF9BB8"></i><i style="left:48%;animation-delay:0.48s;background:#fff"></i><i style="left:85%;animation-delay:0.60s;background:#FFD66B"></i><i style="left:22%;animation-delay:0.72s;background:#7FD3FF"></i><i style="left:59%;animation-delay:0.00s;background:#B7F0A8"></i><i style="left:96%;animation-delay:0.12s;background:#FF9BB8"></i><i style="left:33%;animation-delay:0.24s;background:#fff"></i><i style="left:70%;animation-delay:0.36s;background:#FFD66B"></i><i style="left:7%;animation-delay:0.48s;background:#7FD3FF"></i><i style="left:44%;animation-delay:0.60s;background:#B7F0A8"></i><i style="left:81%;animation-delay:0.72s;background:#FF9BB8"></i><i style="left:18%;animation-delay:0.00s;background:#fff"></i><i style="left:55%;animation-delay:0.12s;background:#FFD66B"></i><i style="left:92%;animation-delay:0.24s;background:#7FD3FF"></i><i style="left:29%;animation-delay:0.36s;background:#B7F0A8"></i><i style="left:66%;animation-delay:0.48s;background:#FF9BB8"></i><i style="left:3%;animation-delay:0.60s;background:#fff"></i><i style="left:40%;animation-delay:0.72s;background:#FFD66B"></i><i style="left:77%;animation-delay:0.00s;background:#7FD3FF"></i><i style="left:14%;animation-delay:0.12s;background:#B7F0A8"></i><i style="left:51%;animation-delay:0.24s;background:#FF9BB8"></i><i style="left:88%;animation-delay:0.36s;background:#fff"></i><i style="left:25%;animation-delay:0.48s;background:#FFD66B"></i><i style="left:62%;animation-delay:0.60s;background:#7FD3FF"></i><i style="left:99%;animation-delay:0.72s;background:#B7F0A8"></i></div><div class="wban"><b>KİLİD AÇILDI!</b><span>1-ci səviyyə keçildi · −2 düyməsi yandı</span></div><button type="button" class="wback" aria-label="Əvvəlki">‹</button><button type="button" class="wgo">Davam et ›</button></div>
+  <svg class="glows lkg" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="1396" y="554" width="198" height="291" rx="8"/></g></svg>
+  <span class="openlock after" style="left:93.3%;top:77.4%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8" fill="none" stroke="#1F6F5C" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#B7F0A8" stroke="#1F6F5C" stroke-width="2"/></svg></span>
+  <div class="ov minip pop" style="animation-delay:.5s" aria-label="Lift düymələri"><span class="pb done">0</span><span class="pb here">−1</span><span class="pb unl">−2<i class="pl"></i></span><span class="pb lk">−3<i class="pl"></i></span><span class="pb lk">−4<i class="pl"></i></span><span class="pb lk">−5<i class="pl"></i></span></div>
+  <div class="ov pgno pop" style="animation-delay:.1s">MƏRTƏBƏ −1 · SOYUDUCU OTAQ</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="Lift qapısı açıldı — düz buz kimi soyuducu otağa! Alabaş dərhal dondurmanı yaladı. Dili ilişib qaldı. Divardakı termometrdə növbəti düymənin kilidi var idi: “Hansı daha soyuqdur: −1, yoxsa −5?” “−5!” dedi Basat. “O, sıfırdan daha aşağıdadır.” ŞAQQ! Buz əridi, kilid açıldı və liftdəki −2 düyməsi yandı. Basat və Alabaş yenidən liftə mindilər. Tuneldə nəhəng bir göz qırpıldı. “Ho-ho! Gəlin görək, aşağıda nə edəcəksiniz!” Sıfırdan kiçik ədədlərə mənfi ədədlər deyilir. Sıfırdan nə qədər aşağıdırsa, o qədər kiçik və soyuqdur: −5 &lt; −1.">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="2" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="4" style="left:auto;right:2.2%;top:auto;bottom:3%"><span class="go-on">Növbəti ›</span><span class="go-off">Əvvəlcə cavab ver</span></button>
+ </div>
+</section>
+<section class="cover" data-page="4" style="--bg:url(img/p5.jpg)" aria-label="Səhifə 5">
+ <div class="stage">
+  <img src="img/p5.jpg" alt="Lift qapısı −2-də açılıb. Nəhəng dəmir darvazanın üstündə 2 + 3 × 4 = ? yazılıb. Alabaş klaviaturanı basıb, qırmızı siqnallar yanır, Basat qulaqlarını tutub." loading="lazy">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="769" y="14" width="511" height="172" rx="8"/></g></svg>
+    <div class="panels n2"><div class="pnl"><img src="img/a5a.jpg" alt="" loading="lazy"><span class="pbadge">−3</span><p class="ov sbox num pop after" data-n="6" style="left:2%;top:17%;width:50%">ŞAQQ! Darvaza açıldı və liftdəki <b>−3</b> düyməsi yandı. Basat və Alabaş yenidən liftə mindilər.</p></div><div class="pnl"><img src="img/a5b.jpg" alt="" loading="lazy"><p class="ov sbox num pop after" data-n="7" style="left:8%;top:56%;width:84%">Darvazanın arxasından səs gəldi: “Ho-ho! Növbəti otaqda rəqəmlər yox, hərflər var!”</p><div class="ov mm num pop after" data-n="8" style="left:8%;top:73%;width:84%"><small>RİYAZİ SEHR</small><b>Əməllərin ardıcıllığı:</b> əvvəl mötərizə, sonra qüvvət, sonra vurma və bölmə, ən sonda toplama və çıxma.</div></div></div>
+  <p class="ov sbox num pop" data-n="1" style="left:2.2%;top:3%;width:27%;animation-delay:0.20s">CIRRR… DİNG! Lift <b>−2</b>-də dayandı. Qapı açılan kimi nəhəng dəmir darvaza göründü. Üstündə yazılmışdı: <b>2 + 3 × 4 = ?</b></p>
+  <p class="ov sbox num pop" data-n="2" style="left:2.2%;top:22%;width:27%;animation-delay:0.55s">Alabaş tələsik pəncəsi ilə <b>20</b> seçmək istədi… VİU-VİU-VİU! Siqnal işə düşdü!</p>
+  <div class="ov bubble num pop" data-n="3" style="left:36%;top:25%;width:24%;animation-delay:0.90s">“Gözlə! Birinci vurma əməliyyatıdır, basma!” dedi Basat. Alabaş dərhal geri çəkildi.</div>
+  <div class="ov sbox num quiz pop" data-n="4" style="left:36%;top:44%;width:25%;animation-delay:1.25s"><div class="qlab">KİLİDİN SUALI</div>Bəs düzgün cavab hansıdır? <b>2 + 3 × 4 = ?</b><div class="think">Basat bir az fikirləşdi…</div></div>
+  <div class="ov bubble num ansb" data-n="5" style="left:36%;top:64%;width:25%">“Əvvəl vurma: 3 × 4 = 12. Sonra toplama: 2 + 12 = 14,” dedi Basat.</div>
+  <div class="winov" aria-live="assertive"><img src="img/w2.jpg" alt="Kilid açıldı! Basat və Alabaş sevinclə gülümsəyir." loading="lazy"><div class="conf"><i style="left:0%;animation-delay:0.00s;background:#FFD66B"></i><i style="left:37%;animation-delay:0.12s;background:#7FD3FF"></i><i style="left:74%;animation-delay:0.24s;background:#B7F0A8"></i><i style="left:11%;animation-delay:0.36s;background:#FF9BB8"></i><i style="left:48%;animation-delay:0.48s;background:#fff"></i><i style="left:85%;animation-delay:0.60s;background:#FFD66B"></i><i style="left:22%;animation-delay:0.72s;background:#7FD3FF"></i><i style="left:59%;animation-delay:0.00s;background:#B7F0A8"></i><i style="left:96%;animation-delay:0.12s;background:#FF9BB8"></i><i style="left:33%;animation-delay:0.24s;background:#fff"></i><i style="left:70%;animation-delay:0.36s;background:#FFD66B"></i><i style="left:7%;animation-delay:0.48s;background:#7FD3FF"></i><i style="left:44%;animation-delay:0.60s;background:#B7F0A8"></i><i style="left:81%;animation-delay:0.72s;background:#FF9BB8"></i><i style="left:18%;animation-delay:0.00s;background:#fff"></i><i style="left:55%;animation-delay:0.12s;background:#FFD66B"></i><i style="left:92%;animation-delay:0.24s;background:#7FD3FF"></i><i style="left:29%;animation-delay:0.36s;background:#B7F0A8"></i><i style="left:66%;animation-delay:0.48s;background:#FF9BB8"></i><i style="left:3%;animation-delay:0.60s;background:#fff"></i><i style="left:40%;animation-delay:0.72s;background:#FFD66B"></i><i style="left:77%;animation-delay:0.00s;background:#7FD3FF"></i><i style="left:14%;animation-delay:0.12s;background:#B7F0A8"></i><i style="left:51%;animation-delay:0.24s;background:#FF9BB8"></i><i style="left:88%;animation-delay:0.36s;background:#fff"></i><i style="left:25%;animation-delay:0.48s;background:#FFD66B"></i><i style="left:62%;animation-delay:0.60s;background:#7FD3FF"></i><i style="left:99%;animation-delay:0.72s;background:#B7F0A8"></i></div><div class="wban"><b>KİLİD AÇILDI!</b><span>2-ci səviyyə keçildi · −3 düyməsi yandı</span></div><button type="button" class="wback" aria-label="Əvvəlki">‹</button><button type="button" class="wgo">Davam et ›</button></div>
+  <svg class="glows lkg" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="1408" y="281" width="142" height="241" rx="8"/></g></svg>
+  <span class="openlock after" style="left:92.4%;top:44.4%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8" fill="none" stroke="#1F6F5C" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#B7F0A8" stroke="#1F6F5C" stroke-width="2"/></svg></span>
+  <div class="ov minip pop" style="animation-delay:.5s" aria-label="Lift düymələri"><span class="pb done">0</span><span class="pb done">−1</span><span class="pb here">−2</span><span class="pb unl">−3<i class="pl"></i></span><span class="pb lk">−4<i class="pl"></i></span><span class="pb lk">−5<i class="pl"></i></span></div>
+  <div class="ov pgno pop" style="animation-delay:.1s">MƏRTƏBƏ −2 · KİLİDLİ DARVAZA</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="CIRRR… DİNG! Lift −2-də dayandı. Qapı açılan kimi nəhəng dəmir darvaza göründü. Üstündə yazılmışdı: 2 + 3 × 4 = ? Alabaş tələsik pəncəsi ilə 20 seçmək istədi… VİU-VİU-VİU! Siqnal işə düşdü! “Gözlə! Birinci vurma əməliyyatıdır, basma!” dedi Basat. Alabaş dərhal geri çəkildi. Bəs düzgün cavab hansıdır? 2 + 3 × 4 = ? “Əvvəl vurma: 3 × 4 = 12. Sonra toplama: 2 + 12 = 14,” dedi Basat. ŞAQQ! Darvaza açıldı və liftdəki −3 düyməsi yandı. Basat və Alabaş yenidən liftə mindilər. Darvazanın arxasından səs gəldi: “Ho-ho! Növbəti otaqda rəqəmlər yox, hərflər var!” Əməllərin ardıcıllığı: əvvəl mötərizə, sonra qüvvət, sonra vurma və bölmə, ən sonda toplama və çıxma.">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="3" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="5" style="left:auto;right:2.2%;top:auto;bottom:3%"><span class="go-on">Növbəti ›</span><span class="go-off">Əvvəlcə cavab ver</span></button>
+ </div>
+</section>
+<section class="cover" data-page="5" style="--bg:url(img/p6.jpg)" aria-label="Səhifə 6">
+ <div class="stage">
+  <img src="img/p6.jpg" alt="Lift qapısı −3-də açılıb. Şam işığında hərflər otağı: tumarda 3 × b yazılıb, b yazılmış dörd qutu var, Basat birinin içində 4 rəqəmini tapır. Alabaş qəlyanaltıların yanında oturub. Divarda kilid var." loading="lazy">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="550" y="697" width="397" height="130" rx="8"/><rect x="775" y="418" width="166" height="249" rx="8"/></g></svg>
+    <div class="panels n2"><div class="pnl"><img src="img/a6a.jpg" alt="" loading="lazy"><p class="ov sbox num pop after" data-n="4" style="left:2%;top:16%;width:52%">ŞAQQ! Divardakı kilid açıldı və liftdəki <b>−4</b> düyməsi yandı. Onlar yenidən liftə mindilər.</p></div><div class="pnl"><img src="img/a6b.jpg" alt="" loading="lazy"><p class="ov sbox num pop after" data-n="5" style="left:8%;top:40%;width:46%">Təpəgözün səsi gəldi: “Hmm… Bu uşaq ağıllıdır. Onda qutularımı göndərirəm!”</p><div class="ov mm num pop after" data-n="6" style="left:8%;top:75%;width:84%"><small>RİYAZİ SEHR</small>Hərfin yerinə onun ədədini qoymağa <b>əvəzləmə</b> deyilir: əgər b = 4-dürsə, 3b = 12.</div></div></div>
+  <p class="ov sbox num pop" data-n="1" style="left:2.2%;top:3%;width:27%;animation-delay:0.20s">CIRRR… DİNG! Lift <b>−3</b>-də dayandı. Hər yer parıldayan hərflərlə dolu idi. Masada bir tumar var idi.</p>
+  <div class="ov sbox num quiz pop" data-n="2" style="left:2.2%;top:22%;width:27%;animation-delay:0.55s"><div class="qlab">KİLİDİN SUALI</div>Tumarda yazılmışdı: “Qəlyanaltı = <b>3 × b</b>. b qutusunun içində 4 var. Neçə qəlyanaltı?”<div class="think">Basat bir az fikirləşdi…</div></div>
+  <div class="ov bubble num ansb" data-n="3" style="left:2.2%;top:41%;width:25%">“Hərf içində rəqəm gizlənən qutudur: 3 × 4 = 12!” dedi Basat. Alabaş hamısını saydı. Ağzı ilə!</div>
+  <div class="winov" aria-live="assertive"><img src="img/w3.jpg" alt="Kilid açıldı! Basat və Alabaş sevinclə gülümsəyir." loading="lazy"><div class="conf"><i style="left:0%;animation-delay:0.00s;background:#FFD66B"></i><i style="left:37%;animation-delay:0.12s;background:#7FD3FF"></i><i style="left:74%;animation-delay:0.24s;background:#B7F0A8"></i><i style="left:11%;animation-delay:0.36s;background:#FF9BB8"></i><i style="left:48%;animation-delay:0.48s;background:#fff"></i><i style="left:85%;animation-delay:0.60s;background:#FFD66B"></i><i style="left:22%;animation-delay:0.72s;background:#7FD3FF"></i><i style="left:59%;animation-delay:0.00s;background:#B7F0A8"></i><i style="left:96%;animation-delay:0.12s;background:#FF9BB8"></i><i style="left:33%;animation-delay:0.24s;background:#fff"></i><i style="left:70%;animation-delay:0.36s;background:#FFD66B"></i><i style="left:7%;animation-delay:0.48s;background:#7FD3FF"></i><i style="left:44%;animation-delay:0.60s;background:#B7F0A8"></i><i style="left:81%;animation-delay:0.72s;background:#FF9BB8"></i><i style="left:18%;animation-delay:0.00s;background:#fff"></i><i style="left:55%;animation-delay:0.12s;background:#FFD66B"></i><i style="left:92%;animation-delay:0.24s;background:#7FD3FF"></i><i style="left:29%;animation-delay:0.36s;background:#B7F0A8"></i><i style="left:66%;animation-delay:0.48s;background:#FF9BB8"></i><i style="left:3%;animation-delay:0.60s;background:#fff"></i><i style="left:40%;animation-delay:0.72s;background:#FFD66B"></i><i style="left:77%;animation-delay:0.00s;background:#7FD3FF"></i><i style="left:14%;animation-delay:0.12s;background:#B7F0A8"></i><i style="left:51%;animation-delay:0.24s;background:#FF9BB8"></i><i style="left:88%;animation-delay:0.36s;background:#fff"></i><i style="left:25%;animation-delay:0.48s;background:#FFD66B"></i><i style="left:62%;animation-delay:0.60s;background:#7FD3FF"></i><i style="left:99%;animation-delay:0.72s;background:#B7F0A8"></i></div><div class="wban"><b>KİLİD AÇILDI!</b><span>3-cü səviyyə keçildi · −4 düyməsi yandı</span></div><button type="button" class="wback" aria-label="Əvvəlki">‹</button><button type="button" class="wgo">Davam et ›</button></div>
+  <svg class="glows lkg" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="1485" y="247" width="117" height="171" rx="8"/></g></svg>
+  <span class="openlock after" style="left:96.5%;top:36.9%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8" fill="none" stroke="#1F6F5C" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#B7F0A8" stroke="#1F6F5C" stroke-width="2"/></svg></span>
+  <div class="ov minip pop" style="animation-delay:.5s" aria-label="Lift düymələri"><span class="pb done">0</span><span class="pb done">−1</span><span class="pb done">−2</span><span class="pb here">−3</span><span class="pb unl">−4<i class="pl"></i></span><span class="pb lk">−5<i class="pl"></i></span></div>
+  <div class="ov pgno pop" style="animation-delay:.1s">MƏRTƏBƏ −3 · HƏRFLƏR OTAĞI</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="CIRRR… DİNG! Lift −3-də dayandı. Hər yer parıldayan hərflərlə dolu idi. Masada bir tumar var idi. Tumarda yazılmışdı: “Qəlyanaltı = 3 × b. b qutusunun içində 4 var. Neçə qəlyanaltı?” “Hərf içində rəqəm gizlənən qutudur: 3 × 4 = 12!” dedi Basat. Alabaş hamısını saydı. Ağzı ilə! ŞAQQ! Divardakı kilid açıldı və liftdəki −4 düyməsi yandı. Onlar yenidən liftə mindilər. Təpəgözün səsi gəldi: “Hmm… Bu uşaq ağıllıdır. Onda qutularımı göndərirəm!” Hərfin yerinə onun ədədini qoymağa əvəzləmə deyilir: əgər b = 4-dürsə, 3b = 12.">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="4" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="6" style="left:auto;right:2.2%;top:auto;bottom:3%"><span class="go-on">Növbəti ›</span><span class="go-off">Əvvəlcə cavab ver</span></button>
+ </div>
+</section>
+<section class="cover" data-page="6" style="--bg:url(img/p7.jpg)" aria-label="Səhifə 7">
+ <div class="stage">
+  <img src="img/p7.jpg" alt="Lift qapısı −4-də açılıb. Qutular 2-dən 4-ə, 8-ə, 16-ya qədər ikiqat artır, Alabaş qutuların içində qalıb. Basat dəftərdə 2⁴ göstərir. Arxada kilidli qapı var." loading="lazy">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="306" y="364" width="190" height="161" rx="8" transform="rotate(-6 401 444)"/></g></svg>
+    <div class="panels n2"><div class="pnl"><img src="img/a7a.jpg" alt="" loading="lazy"><p class="ov sbox num pop after" data-n="4" style="left:50%;top:13%;width:48%">ŞAQQ! Kilid açıldı və liftdəki <b>−5</b> düyməsi yandı. Basat Alabaşı qutulardan çıxardı və onlar liftə mindilər.</p></div><div class="pnl"><img src="img/a7b.jpg" alt="" loading="lazy"><p class="ov sbox num pop after" data-n="5" style="left:8%;top:50%;width:84%">Dağın dibindən gurultu gəldi: “KİMDİR MƏNİM QUTULARIMI DAYANDIRAN?!”</p><div class="ov mm num pop after" data-n="6" style="left:8%;top:75%;width:84%"><small>RİYAZİ SEHR</small>Yuxarıdakı kiçik rəqəm <b>qüvvət</b> göstəricisidir: 2 × 2 × 2 × 2 = 2⁴ = 16.</div></div></div>
+  <p class="ov sbox num pop" data-n="1" style="left:2.2%;top:3%;width:29%;animation-delay:0.20s">CIRRR… DİNG! Lift <b>−4</b>-də dayandı. Qapı açılan kimi qutular çoxalmağa başladı: 2… 4… 8… 16! Alabaş artıq basdırılmışdı!</p>
+  <div class="ov sbox num quiz pop" data-n="2" style="left:2.2%;top:21%;width:27%;animation-delay:0.55s"><div class="qlab">KİLİDİN SUALI</div>Qapıdakı kilidə yazılmışdı: “<b>2 × 2 × 2 × 2 = ?</b>”<div class="think">Basat bir az fikirləşdi…</div></div>
+  <div class="ov bubble num ansb" data-n="3" style="left:33%;top:3%;width:24%">“Dörd dəfə 2 — deməli 2⁴ = 16!” dedi Basat.</div>
+  <div class="winov" aria-live="assertive"><img src="img/w4.jpg" alt="Kilid açıldı! Basat və Alabaş sevinclə gülümsəyir." loading="lazy"><div class="conf"><i style="left:0%;animation-delay:0.00s;background:#FFD66B"></i><i style="left:37%;animation-delay:0.12s;background:#7FD3FF"></i><i style="left:74%;animation-delay:0.24s;background:#B7F0A8"></i><i style="left:11%;animation-delay:0.36s;background:#FF9BB8"></i><i style="left:48%;animation-delay:0.48s;background:#fff"></i><i style="left:85%;animation-delay:0.60s;background:#FFD66B"></i><i style="left:22%;animation-delay:0.72s;background:#7FD3FF"></i><i style="left:59%;animation-delay:0.00s;background:#B7F0A8"></i><i style="left:96%;animation-delay:0.12s;background:#FF9BB8"></i><i style="left:33%;animation-delay:0.24s;background:#fff"></i><i style="left:70%;animation-delay:0.36s;background:#FFD66B"></i><i style="left:7%;animation-delay:0.48s;background:#7FD3FF"></i><i style="left:44%;animation-delay:0.60s;background:#B7F0A8"></i><i style="left:81%;animation-delay:0.72s;background:#FF9BB8"></i><i style="left:18%;animation-delay:0.00s;background:#fff"></i><i style="left:55%;animation-delay:0.12s;background:#FFD66B"></i><i style="left:92%;animation-delay:0.24s;background:#7FD3FF"></i><i style="left:29%;animation-delay:0.36s;background:#B7F0A8"></i><i style="left:66%;animation-delay:0.48s;background:#FF9BB8"></i><i style="left:3%;animation-delay:0.60s;background:#fff"></i><i style="left:40%;animation-delay:0.72s;background:#FFD66B"></i><i style="left:77%;animation-delay:0.00s;background:#7FD3FF"></i><i style="left:14%;animation-delay:0.12s;background:#B7F0A8"></i><i style="left:51%;animation-delay:0.24s;background:#FF9BB8"></i><i style="left:88%;animation-delay:0.36s;background:#fff"></i><i style="left:25%;animation-delay:0.48s;background:#FFD66B"></i><i style="left:62%;animation-delay:0.60s;background:#7FD3FF"></i><i style="left:99%;animation-delay:0.72s;background:#B7F0A8"></i></div><div class="wban"><b>KİLİD AÇILDI!</b><span>4-cü səviyyə keçildi · −5 düyməsi yandı</span></div><button type="button" class="wback" aria-label="Əvvəlki">‹</button><button type="button" class="wgo">Davam et ›</button></div>
+  <svg class="glows lkg" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="1080" y="210" width="69" height="103" rx="8"/></g></svg>
+  <span class="openlock after" style="left:69.7%;top:29.3%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8" fill="none" stroke="#1F6F5C" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#B7F0A8" stroke="#1F6F5C" stroke-width="2"/></svg></span>
+  <div class="ov minip pop" style="animation-delay:.5s" aria-label="Lift düymələri"><span class="pb done">0</span><span class="pb done">−1</span><span class="pb done">−2</span><span class="pb done">−3</span><span class="pb here">−4</span><span class="pb unl">−5<i class="pl"></i></span></div>
+  <div class="ov pgno pop" style="animation-delay:.1s">MƏRTƏBƏ −4 · TƏPƏGÖZÜN TƏLƏSİ</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="CIRRR… DİNG! Lift −4-də dayandı. Qapı açılan kimi qutular çoxalmağa başladı: 2… 4… 8… 16! Alabaş artıq basdırılmışdı! Qapıdakı kilidə yazılmışdı: “2 × 2 × 2 × 2 = ?” “Dörd dəfə 2 — deməli 2⁴ = 16!” dedi Basat. ŞAQQ! Kilid açıldı və liftdəki −5 düyməsi yandı. Basat Alabaşı qutulardan çıxardı və onlar liftə mindilər. Dağın dibindən gurultu gəldi: “KİMDİR MƏNİM QUTULARIMI DAYANDIRAN?!” Yuxarıdakı kiçik rəqəm qüvvət göstəricisidir: 2 × 2 × 2 × 2 = 2⁴ = 16.">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="5" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="7" style="left:auto;right:2.2%;top:auto;bottom:3%"><span class="go-on">Növbəti ›</span><span class="go-off">Əvvəlcə cavab ver</span></button>
+ </div>
+</section>
+<section class="cover" data-page="7" style="--bg:url(img/p8.jpg)" aria-label="Səhifə 8">
+ <div class="stage">
+  <img src="img/p8.jpg" alt="Lift qapısı −5-də açılıb. Kristal mağarada nəhəng tərəzi: bir tərəfdə sual işarəli kisə və 3 çəki, o biri tərəfdə 10 çəki. Arxada üstündə tək göz həkk olunmuş Təpəgözün qapısı var." loading="lazy">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g><rect x="520" y="347" width="294" height="199" rx="8"/><rect x="1158" y="376" width="214" height="170" rx="8"/></g></svg>
+    <div class="panels n1"><div class="pnl"><img src="img/a8a.jpg" alt="" loading="lazy"><p class="ov sbox num pop after" data-n="4" style="left:70%;top:10%;width:28%">ÇIQQ! Təpəgözün qapısı yavaş-yavaş açıldı… İçəridən qızıl kimi parıltı gəlirdi.</p><div class="ov mm num pop after" data-n="5" style="left:66%;top:74%;width:32%"><small>RİYAZİ SEHR</small><b>x + 3 = 10</b>, deməli <b>x = 7</b>. Bir tərəfə nə edirsənsə, o biri tərəfə də elə et.</div></div></div>
+  <p class="ov sbox num pop" data-n="1" style="left:2.2%;top:3%;width:30%;animation-delay:0.20s">CIRRR… DİNG! Lift ən aşağı mərtəbədə, <b>−5</b>-də dayandı. Təpəgözün qapısının qarşısında nəhəng tərəzi dayanırdı.</p>
+  <div class="ov sbox num quiz pop" data-n="2" style="left:68%;top:10%;width:30%;animation-delay:0.55s"><div class="qlab">KİLİDİN SUALI</div>Bir tərəfdə sirli kisə və 3 çəki, o biri tərəfdə 10 çəki. Tərəzi düzdür. <b>Kisə neçə çəkidir?</b><div class="think">Basat bir az fikirləşdi…</div></div>
+  <div class="ov bubble num ansb" data-n="3" style="left:68%;top:33%;width:30%">“Hər iki tərəfdən 3 götürək: kisə = 7!” dedi Basat.</div>
+  <div class="winov" aria-live="assertive"><img src="img/w5.jpg" alt="Kilid açıldı! Basat və Alabaş sevinclə gülümsəyir." loading="lazy"><div class="conf"><i style="left:0%;animation-delay:0.00s;background:#FFD66B"></i><i style="left:37%;animation-delay:0.12s;background:#7FD3FF"></i><i style="left:74%;animation-delay:0.24s;background:#B7F0A8"></i><i style="left:11%;animation-delay:0.36s;background:#FF9BB8"></i><i style="left:48%;animation-delay:0.48s;background:#fff"></i><i style="left:85%;animation-delay:0.60s;background:#FFD66B"></i><i style="left:22%;animation-delay:0.72s;background:#7FD3FF"></i><i style="left:59%;animation-delay:0.00s;background:#B7F0A8"></i><i style="left:96%;animation-delay:0.12s;background:#FF9BB8"></i><i style="left:33%;animation-delay:0.24s;background:#fff"></i><i style="left:70%;animation-delay:0.36s;background:#FFD66B"></i><i style="left:7%;animation-delay:0.48s;background:#7FD3FF"></i><i style="left:44%;animation-delay:0.60s;background:#B7F0A8"></i><i style="left:81%;animation-delay:0.72s;background:#FF9BB8"></i><i style="left:18%;animation-delay:0.00s;background:#fff"></i><i style="left:55%;animation-delay:0.12s;background:#FFD66B"></i><i style="left:92%;animation-delay:0.24s;background:#7FD3FF"></i><i style="left:29%;animation-delay:0.36s;background:#B7F0A8"></i><i style="left:66%;animation-delay:0.48s;background:#FF9BB8"></i><i style="left:3%;animation-delay:0.60s;background:#fff"></i><i style="left:40%;animation-delay:0.72s;background:#FFD66B"></i><i style="left:77%;animation-delay:0.00s;background:#7FD3FF"></i><i style="left:14%;animation-delay:0.12s;background:#B7F0A8"></i><i style="left:51%;animation-delay:0.24s;background:#FF9BB8"></i><i style="left:88%;animation-delay:0.36s;background:#fff"></i><i style="left:25%;animation-delay:0.48s;background:#FFD66B"></i><i style="left:62%;animation-delay:0.60s;background:#7FD3FF"></i><i style="left:99%;animation-delay:0.72s;background:#B7F0A8"></i></div><div class="wban"><b>KİLİD AÇILDI!</b><span>5-ci səviyyə keçildi · Təpəgözün qapısı açıldı</span></div><button type="button" class="wback" aria-label="Əvvəlki">‹</button><button type="button" class="wgo">Davam et ›</button></div>
+  <svg class="glows lkg" viewBox="0 0 1600 900" aria-hidden="true"><g><circle cx="1101" cy="408" r="50"/></g></svg>
+  <span class="openlock after" style="left:68.8%;top:45.4%" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 8.6-1.8" fill="none" stroke="#1F6F5C" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="10" width="16" height="12" rx="3" fill="#B7F0A8" stroke="#1F6F5C" stroke-width="2"/></svg></span>
+  <div class="ov minip pop" style="animation-delay:.5s" aria-label="Lift düymələri"><span class="pb done">0</span><span class="pb done">−1</span><span class="pb done">−2</span><span class="pb done">−3</span><span class="pb done">−4</span><span class="pb here">−5</span></div>
+  <div class="ov pgno pop" style="animation-delay:.1s">MƏRTƏBƏ −5 · NƏHƏNG TƏRƏZİ</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="CIRRR… DİNG! Lift ən aşağı mərtəbədə, −5-də dayandı. Təpəgözün qapısının qarşısında nəhəng tərəzi dayanırdı. Bir tərəfdə sirli kisə və 3 çəki, o biri tərəfdə 10 çəki. Tərəzi düzdür. Kisə neçə çəkidir? “Hər iki tərəfdən 3 götürək: kisə = 7!” dedi Basat. ÇIQQ! Təpəgözün qapısı yavaş-yavaş açıldı… İçəridən qızıl kimi parıltı gəlirdi. x + 3 = 10, deməli x = 7. Bir tərəfə nə edirsənsə, o biri tərəfə də elə et.">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="6" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="8" style="left:auto;right:2.2%;top:auto;bottom:3%"><span class="go-on">Növbəti ›</span><span class="go-off">Əvvəlcə cavab ver</span></button>
+ </div>
+</section>
+<section class="cover" data-page="8" style="--bg:url(img/p9b.jpg)" aria-label="Səhifə 9">
+ <div class="stage">
+  <img src="img/p9b.jpg" alt="Rəqəmlərlə dolu xəzinədə nəhəng Təpəgöz nərə çəkir. Basat yayını çəkib, Alabaş hürür. Qalibiyyətdən sonra Təpəgöz kisəni qucaqlayıb ağlayır." loading="lazy"><img class="img2" src="img/p9.jpg" alt="" loading="lazy">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g></g></svg>
+    <p class="ov sbox num pop" data-n="1" style="left:2.2%;top:3%;width:28%;animation-delay:0.20s">Qapının arxasında rəqəmlərdən dağ var idi. Onun üstündə Təpəgöz dayanmışdı!</p>
+  <div class="ov bubble num pop" data-n="2" style="left:2.2%;top:18%;width:28%;animation-delay:0.55s">“Bunlar MƏNİMDİR! Üç sualıma cavab ver, yoxsa rəqəmlər əbədi burada qalacaq!”</div>
+  <div class="ov sbox num battle pop" data-n="3" style="left:31%;top:20%;width:26%;animation-delay:0.90s"><div class="qlab">TƏPƏGÖZÜN SUALLARI</div><div class="bline" style="animation-delay:1.0s"><span class="bqn">1</span> 2x = 18. <b>x = ?</b> <b class="bok">Basat: 9 ✓ VIUUU!</b></div><div class="bline" style="animation-delay:2.1s"><span class="bqn">2</span> <b>−3 + 5 = ?</b> <b class="bok">Basat: 2 ✓ VIUUU!</b></div><div class="bline" style="animation-delay:3.2s"><span class="bqn">3</span> 3x − 4 = 11. <b>x = ?</b> <b class="bok">Basat: 5 ✓ VIUUU!</b></div></div>
+  <div class="ov hearts pop" style="left:63%;top:2%;animation-delay:.6s" aria-label="Təpəgözün canı"><span class="hrt" style="animation-delay:1.4s">❤</span><span class="hrt" style="animation-delay:2.5s">❤</span><span class="hrt" style="animation-delay:3.6s">❤</span></div>
+  <p class="ov sbox num pop after" data-n="4" style="left:31%;top:3%;width:26%;animation-delay:1.60s">Üçüncü oxdan sonra Təpəgöz yerə oturdu. Onun tək gözündən iri bir damla yaş düşdü.</p>
+  <div class="ov bubble num pop after" data-n="5" style="left:62%;top:12%;width:35%;animation-delay:1.95s">“Kənddə hamı məndən hesab soruşurdu,” deyə Təpəgöz burnunu çəkdi, “mən isə bacarmırdım. Ona görə rəqəmləri gizlətdim…”</div>
+  <div class="ov pgno pop" style="animation-delay:.1s">SON DÖYÜŞ · TƏPƏGÖZ</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="Qapının arxasında rəqəmlərdən dağ var idi. Onun üstündə Təpəgöz dayanmışdı! “Bunlar MƏNİMDİR! Üç sualıma cavab ver, yoxsa rəqəmlər əbədi burada qalacaq!” 2x = 18. x = ? Basat: 9 −3 + 5 = ? Basat: 2 3x − 4 = 11. x = ? Basat: 5 Üçüncü oxdan sonra Təpəgöz yerə oturdu. Onun tək gözündən iri bir damla yaş düşdü. “Kənddə hamı məndən hesab soruşurdu,” deyə Təpəgöz burnunu çəkdi, “mən isə bacarmırdım. Ona görə rəqəmləri gizlətdim…”">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="7" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="9" style="left:auto;right:2.2%;top:auto;bottom:3%"><span class="go-on">Növbəti ›</span><span class="go-off">Əvvəlcə cavab ver</span></button>
+ </div>
+</section>
+<section class="cover" data-page="9" style="--bg:url(img/p10.jpg)" aria-label="Səhifə 10">
+ <div class="stage">
+  <img src="img/p10.jpg" alt="Lift dağın zirvəsindən çıxır, Təpəgöz YUXARI düyməsini basır. Kənddə saatlar, qiymətlər və Basatın köynəyindəki 24 nömrəsi qayıdıb." loading="lazy">
+  <svg class="glows" viewBox="0 0 1600 900" aria-hidden="true"><g></g></svg>
+    <div class="panels always n2"><div class="pnl"><img src="img/p10.jpg" alt="" loading="lazy" style="object-position:72% 50%"><p class="ov sbox num pop" data-n="1" style="left:3%;top:3%;width:40%;animation-delay:0.8s">“Gəl, sənə öyrədim,” dedi Basat. Lift hər mərtəbədə dayandı və Basat hər mərtəbədə bir sirr öyrətdi.</p><div class="ov sfxo pop" style="left:4%;top:64%;font-size:3.4cqw">CIRRR… DİNG!</div><p class="ov sbox num pop" data-n="2" style="left:3%;top:30%;width:32%;animation-delay:1.3s">Təpəgöz düyməni özü basdı: <b>YUXARI!</b> Artıq o da riyaziyyatı sevirdi.</p></div><div class="pnl"><img src="img/p10b.jpg" alt="" loading="lazy"><p class="ov sbox num pop" data-n="3" style="left:4%;top:9%;width:90%;animation-delay:1.8s">Rəqəmlər kəndə uçdu: saatlar işlədi, bütün qiymət etiketləri geri qayıtdı, Basatın köynəyinə də <b>24</b> nömrəsi qayıtdı!</p></div></div>
+  <div class="ov pgno pop" style="animation-delay:.1s">MƏRTƏBƏ 0 · YUXARI!</div>
+  <div class="ov ctl"><button class="cbtn" type="button" data-read="“Gəl, sənə öyrədim,” dedi Basat. Lift hər mərtəbədə dayandı və Basat hər mərtəbədə bir sirr öyrətdi. CIRRR… DİNG! Təpəgöz düyməni özü basdı: YUXARI! Artıq o da riyaziyyatı sevirdi. Rəqəmlər kəndə uçdu: saatlar işlədi, bütün qiymət etiketləri geri qayıtdı, Basatın köynəyinə də 24 nömrəsi qayıtdı!">Səsli oxu</button></div>
+  <button class="ov back" type="button" data-go="8" aria-label="Əvvəlki səhifə">‹</button>
+  <button class="ov open" type="button" data-go="0" style="left:auto;right:2.2%;top:auto;bottom:3%"><span class="go-on">Yenidən oxu ↺</span><span class="go-off">Əvvəlcə cavab ver</span></button>
+ </div>
+</section>
+<main class="book">
+  <section class="art" aria-label="Illustration">
+    <div id="imgs"></div>
+    <div class="top">
+      <div><button class="btn" id="readBtn" aria-pressed="false" type="button"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h4l5-4v12l-5-4H3z" fill="currentColor"/><path d="M14 7c1.5 1.5 1.5 4.5 0 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Səsli oxu</button></div>
+      <div><button class="btn ghost" id="skipBtn" type="button">Skip to game →</button></div>
+    </div>
+  </section>
+  <section class="page" aria-live="polite">
+    <div class="head"><span class="chip" id="chip"></span><div class="gauge" id="gauge" aria-label="Lift floor"></div></div>
+    <div class="story" id="story"></div>
+    <nav class="nav" aria-label="Pages">
+      <button class="round" id="prev" type="button" aria-label="Əvvəlki səhifə">‹</button>
+      <div class="dots" id="dots"></div>
+      <button class="btn go" id="next" type="button">Növbəti ›</button>
+      <span class="count" id="count"></span>
+    </nav>
+  </section>
+</main>
+<div class="scrno" id="scrno" aria-label="Səhifə nömrəsi"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const P=[
+ {id:'cover',img:'mountain',floor:null,chip:'A MINDOZA MATHS STORY',next:'Open the book ›',alt:'Cutaway of Grumble Mountain showing the lift shaft and five glowing rooms below ground; Henry and Biscuit look up at it.',
+  b:[['h1','Henry and the Lift Below Zero'],['lede','One rusty lift. Five floors under the ground. One very hungry dog. And a Phantom who stole every number in town.']]},
+ {id:'mountain',img:'entrance',floor:0,chip:'FLOOR 0 · GRUMBLE MOUNTAIN',alt:'Henry walks toward a rusty mine lift in the mountain; behind him the town clock is blank. Biscuit follows with a sandwich.',
+  b:[['p','Every clock in town had gone blank. Every price tag. Even the number on Henry’s football shirt.'],['p','“The Number Phantom,” whispered the old ladies, “lives inside Grumble Mountain.”'],['say','So Henry and Biscuit, his always-hungry dog, walked to the rusty lift.'],['q','Floor 0 is the ground. But this lift only went… DOWN.']]},
+ {id:'lift',img:'lift',floor:0,chip:'THE LIFT',turn:1,alt:'Inside the lift cage Henry presses the −1 button on a panel showing 0 to −5 while Biscuit clings to his leg.',
+  b:[['p','The buttons said 0, −1, −2, −3, −4, −5.'],['say','“If one floor UP is 1,” said Henry, “then one floor DOWN from the ground must be minus 1!”'],['p','He pressed it.'],['sfx','CREEEAK… DING!']]},
+ {id:'floor-1',img:'freezer',floor:-1,chip:'FLOOR −1 · THE FREEZER ROOM',alt:'A frosty freezer room; Biscuit’s tongue is stuck to an ice lolly and Henry points at a thermometer showing −5. Green eyes glow in a tunnel.',
+  b:[['p','A giant snack freezer said <b>−5 °C</b>. Biscuit licked an ice lolly. His tongue stuck.'],['say','“Brrr! Minus 5 is LOWER than minus 1,” said Henry, “even though 5 looks bigger.”'],['q','Somewhere in the dark, two green eyes blinked. “Ooo-hoo-hoo!”'],['note','Numbers below zero are called <b>negative numbers</b>. The further below zero, the smaller they are: −5 < −1.']]},
+ {id:'floor-2',img:'gate',floor:-2,chip:'FLOOR −2 · THE LOCKED GATE',alt:'A giant iron gate showing 2 + 3 × 4 = ?; Biscuit presses the keypad and red alarms flash while Henry covers his ears.',
+  b:[['p','The gate said <b>2 + 3 × 4</b>. Biscuit pawed in 20.'],['sfx','WAA-WAA-WAA!'],['say','“Maths has a recipe,” said Henry. “Multiply before you add. 3 × 4 = 12, then 2 + 12 = 14.”'],['p','CLUNK. The gate swung open.'],['note','<b>BIDMAS</b>: Brackets, Indices, Divide and Multiply, then Add and Subtract.']]},
+ {id:'floor-3',img:'letters',floor:-3,chip:'FLOOR −3 · THE LETTER ROOM',alt:'A candlelit room with floating letter b’s, a scroll reading 3 × b, four crates and Henry lifting a lid to find the number 4. Biscuit sits among snacks.',
+  b:[['p','A scroll said: snacks = <b>3 × b</b>. Four crates sat on the floor.'],['say','“A letter is just a box with a number hiding inside,” said Henry. He lifted a lid. Inside: 4.'],['p','3 × 4 = 12 snacks. Biscuit counted every one. With his mouth.'],['note','Swapping a letter for its number is called <b>substitution</b>: if b = 4, then 3b = 12.']]},
+ {id:'floor-4',img:'boxes',floor:-4,chip:'FLOOR −4 · THE DOUBLING BOXES',alt:'Snack boxes double from 2 to 4 to 8 to a huge pile while Henry holds up a notebook showing 2 to the power 4 and Biscuit lounges on top.',
+  b:[['p','Every time Henry blinked, the boxes doubled. 2… 4… 8… 16!'],['say','“Writing 2 × 2 × 2 × 2 takes forever,” said Henry. “I’ll write 2⁴.”'],['p','And when 2³ met 2², they made 2⁵. Just add the little numbers!'],['note','The little raised number is the <b>index</b> or <b>power</b>: 2³ × 2² = 2⁵.']]},
+ {id:'floor-5',img:'balance',floor:-5,chip:'FLOOR −5 · THE GIANT SEE-SAW',turn:1,alt:'A huge balance at the bottom of the mountain: a mystery bag plus 3 weights on one side, 10 weights on the other. Henry and Biscuit each lift off a weight.',
+  b:[['p','At the very bottom stood the last lock: a mystery bag and 3 weights on one side, 10 weights on the other.'],['say','“Take 3 off BOTH sides,” said Henry, “so it stays level.” The bag balanced 7.'],['p','CLICK. A secret door creaked open…'],['note','x + 3 = 10, so <b>x = 7</b>. Whatever you do to one side, do to the other.']]},
+ {id:'unmask',img:'unmask',floor:-5,chip:'THE SECRET VAULT',alt:'In a vault of stolen glowing numbers Biscuit pulls the ghost sheet off old Mr. Morrow the lift keeper while Henry gasps.',
+  b:[['p','Behind the door floated the Number Phantom, wailing. Biscuit sniffed. Biscuit tugged. Down came the sheet.'],['sfx','WHOOSH!'],['say','It was old Mr. Morrow, the lift keeper!'],['p','“Everyone who rode my lift asked me sums,” he sniffed. “And I could never do them. So I hid all the numbers.”']]},
+ {id:'home',img:'home',floor:0,chip:'FLOOR 0 · GOING UP',next:'Read again ↺',alt:'The lift rises out of the now-smiling mountain at sunset as glowing numbers fly back to the town clock. Mr. Morrow presses the up button.',
+  b:[['p','So Henry showed him. Negatives. BIDMAS. Letters. Powers. Balances.'],['sfx','CREEEAK… DING!'],['p','Every clock in town started ticking again.'],['q','And Mr. Morrow pressed the button himself: going UP.']]}
+];
+const $=s=>document.getElementById(s);
+const imgs=$('imgs'),story=$('story'),dots=$('dots'),next=$('next'),prev=$('prev');
+imgs.innerHTML=P.map((p,i)=>`<img src="img/${p.img}.jpg" alt="${p.alt}" ${i<2?'':'loading="lazy"'} data-i="${i}">`).join('');
+dots.innerHTML=P.map((p,i)=>`<button type="button" aria-label="Page ${i+1}" data-i="${i}"></button>`).join('');
+const gauge=$('gauge');gauge.innerHTML=[0,-1,-2,-3,-4,-5].map(f=>`<span data-f="${f}">${f<0?'−'+(-f):f}</span>`).join('');
+const tag=t=>t==='h1'?'h1':t==='h2'?'h2':'p';
+let cur=-1,reading=false;
+function plain(i){return P[i].b.map(x=>x[1].replace(/<[^>]+>/g,' ')).join(' ')}
+function go(i,push=true){
+  i=Math.max(0,Math.min(P.length-1,i)); if(i===cur)return; const backward=i<cur; cur=i; const p=P[i]; const fs=document.querySelector(`.cover[data-page="${i}"]`);if(fs){const s2=fs.querySelector('.stage');setState(s2,backward?nStates(s2)-1:0)}document.querySelectorAll('.cover').forEach(c=>c.classList.toggle('on',c===fs));document.body.classList.toggle('is-full',!!fs);
+  imgs.querySelectorAll('img').forEach(im=>{const on=+im.dataset.i===i;im.classList.toggle('on',false);if(on){void im.offsetWidth;im.classList.add('on');im.loading='eager'}});
+  $('chip').textContent=p.chip;gauge.hidden=p.floor===null;gauge.querySelectorAll('span').forEach(x=>x.classList.toggle('on',+x.dataset.f===p.floor));gauge.setAttribute('aria-label','Lift floor '+p.floor);
+  story.innerHTML=p.b.map(([t,s],k)=>{
+    const cls=t==='note'?'note':t==='refrain'?'refrain':t==='sfx'?'sfx':t==='q'?'q':t==='say'?'say':t==='lede'?'p lede':t.startsWith('h')?'':'p';
+    const inner=t==='note'?`<small>MATHS MAGIC</small><span>${s}</span>`:s;
+    const el=t==='note'||t==='refrain'?'div':tag(t);
+    return `<${el} class="${cls}" style="animation-delay:${.12+k*.16}s">${inner}</${el}>`}).join('');
+  next.textContent=p.next||'Next ›'; next.classList.toggle('turn',!!p.turn);
+  prev.disabled=i===0;
+  dots.querySelectorAll('button').forEach((d,k)=>{d.className=k<i?'done':k===i?'now':'';d.setAttribute('aria-current',k===i?'page':'false')});
+  $('count').textContent=`Page ${i+1} of ${P.length}`;setTimeout(updCount,0);
+  if(push&&location.hash!=='#'+p.id){try{history.replaceState(null,'','#'+p.id)}catch(e){location.hash=p.id}}
+  const pre=P[i+1];if(pre){const im=imgs.querySelector(`img[data-i="${i+1}"]`);if(im)im.loading='eager'}
+  if(reading)speak();
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+function speak(){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(cur));u.rate=.92;u.pitch=1.05;speechSynthesis.speak(u)}catch(e){toast('Read aloud is not available in this browser.')}}
+next.onclick=()=>{const p=P[cur];if(p.play){toast(`This button opens ${p.play} in the game.`);setTimeout(()=>go(cur+1),900);return}cur===P.length-1?go(0):go(cur+1)};
+prev.onclick=()=>go(cur-1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+document.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{const q=b.closest('.quiz'),st=b.closest('.stage');if(b.dataset.ok==='1'){q.classList.remove('wrong');b.classList.add('yes');q.querySelectorAll('.ans').forEach(x=>x.disabled=true);setTimeout(()=>{st.dataset.done='1';st.classList.add('solved');updCount();if(st.querySelector('.winov'))st.classList.add('win');else revealAfter(st,.15)},700)}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');q.classList.add('wrong')}});
+document.querySelectorAll('.wgo').forEach(b=>b.onclick=()=>{const st=b.closest('.stage');st.classList.remove('win');revealAfter(st,.2)});
+function restoreStage(st){if(!st)return;if(st.dataset.done!=='1'){resetStage(st);return}if(st.querySelector('.battle')){resetStage(st);st.classList.add('answered');const bt=st.querySelector('.battle');bt.classList.add('won');st.querySelectorAll('.hrt').forEach(x=>x.classList.add('lost'));let n=bt.querySelector('.bsays');if(!n){n=document.createElement('div');n.className='bsays';bt.appendChild(n)}n.innerHTML='Üç sualın hamısı cavablandı ✓ <button type="button" class="opennow">Hekayəyə bax ›</button>';n.querySelector('.opennow').onclick=()=>showSolved(st);return}resetStage(st);st.classList.add('answered');st.querySelectorAll('.quiz').forEach(q=>{q.classList.add('self');q.querySelectorAll('.ans').forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('yes')});let n=q.querySelector('.bsays');if(!n){n=document.createElement('div');n.className='bsays';q.appendChild(n)}n.innerHTML='Cavab: '+q.querySelector('.ans[data-ok="1"]').textContent+' ✓ <button type="button" class="opennow">Hekayəyə bax ›</button>';n.querySelector('.opennow').onclick=()=>showSolved(st)})}
+function resetStage(st){if(!st)return;st.classList.remove('showans');st.classList.remove('answered');st.querySelectorAll('.bsays').forEach(x=>x.remove());st.querySelectorAll('.ans').forEach(x=>x.classList.remove('pick'));st.querySelectorAll('.quiz').forEach(q=>q.classList.remove('byb'));st.classList.remove('solved','bpage','win');st.querySelectorAll('.quiz,.battle').forEach(q=>q.classList.remove('self','wrong','auto','byb','won'));st.querySelectorAll('.ans,.bans').forEach(x=>{x.disabled=false;x.classList.remove('yes','no')});st.querySelectorAll('.bq').forEach((c,k)=>{c.classList.toggle('on',k===0);c.classList.remove('wrong','showans')});st.querySelectorAll('.hrt').forEach(x=>x.classList.remove('lost'))}
+function revealAfter(st,base){st.querySelectorAll('.after').forEach((x,k)=>{x.style.animation='none';void x.offsetWidth;x.style.animation='';x.style.animationDelay=(base+k*.45)+'s'})}
+document.querySelectorAll('.mode.me').forEach(b=>b.onclick=()=>b.closest('.quiz,.battle').classList.add('self'));
+document.querySelectorAll('.quiz .mode.bas').forEach(b=>b.onclick=()=>{const q=b.closest('.quiz'),st=b.closest('.stage');q.classList.add('self','byb');q.querySelectorAll('.ans').forEach(x=>x.disabled=true);const ok=q.querySelector('.ans[data-ok="1"]');setTimeout(()=>{if(!st.closest('.cover.on'))return;ok.classList.add('yes','pick');let n=q.querySelector('.bsays');if(!n){n=document.createElement('div');n.className='bsays';q.appendChild(n)}n.innerHTML='Basat seçdi: '+ok.textContent+' ✓ <button type="button" class="opennow">Kilidi aç ›</button>';n.querySelector('.opennow').onclick=go2},500);let done=false;const go2=()=>{if(done||!st.closest('.cover.on')||!q.classList.contains('byb'))return;done=true;st.dataset.done='1';st.classList.add('solved','bpage');updCount();if(st.querySelector('.winov'))st.classList.add('win');else revealAfter(st,.5)};setTimeout(go2,2200)});
+document.querySelectorAll('.battle .mode.bas').forEach(b=>b.onclick=()=>{const bat=b.closest('.battle');bat.classList.add('auto');let k=0;const step=()=>{const btn=bat.querySelector('.bq.on .bans[data-ok="1"]');if(!btn)return;const card=btn.closest('.bq');card.classList.add('showans');btn.classList.add('yes');setTimeout(()=>{btn.click();k++;if(k<3)setTimeout(step,1300)},900)};step()});
+document.querySelectorAll('.bans').forEach(b=>b.onclick=()=>{const card=b.closest('.bq'),bat=b.closest('.battle'),st=b.closest('.stage');if(b.dataset.ok!=='1'){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');card.classList.add('wrong');return}const fx=st.querySelector('.arrowfx');fx.classList.remove('fly');void fx.offsetWidth;fx.classList.add('fly');const q=+card.dataset.q;setTimeout(()=>{const hs=st.querySelectorAll('.hrt');if(hs[q])hs[q].classList.add('lost');const t=document.createElement('div');t.className='hitfx';t.textContent='VIUUU!';st.appendChild(t);setTimeout(()=>t.remove(),900);const nx=bat.querySelector(`.bq[data-q="${q+1}"]`);card.classList.remove('on');if(nx)nx.classList.add('on');else{st.dataset.done='1';st.classList.add('solved');updCount();st.querySelectorAll('.after').forEach((x,k)=>{x.style.animation='none';void x.offsetWidth;x.style.animation='';x.style.animationDelay=(.6+k*.5)+'s'})}},520)});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.classList.contains('back')){const st=b.closest('.stage');if(st&&st.classList.contains('solved')&&st.querySelector('.quiz')){st.dataset.done='1';restoreStage(st);return}}if(b.classList.contains('gated')&&!b.closest('.stage').classList.contains('solved')&&!b.closest('.stage').classList.contains('answered')){const q=b.closest('.stage').querySelector('.quiz,.battle');if(q){q.classList.remove('nudgeq');void q.offsetWidth;q.classList.add('nudgeq')}return}go(+b.dataset.go)});
+function azVoice(){try{const v=speechSynthesis.getVoices();return v.find(x=>/^az/i.test(x.lang))||v.find(x=>/azerbaijan|azərbaycan|banu|babek/i.test(x.name))||v.find(x=>/^tr/i.test(x.lang))||null}catch(e){return null}}
+try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+function sayAz(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=azVoice();u.lang=(v&&v.lang)||'az-AZ';if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u);if(!v||!/^az/i.test(v.lang))toast('Bu brauzerdə Azərbaycan səsi yoxdur'+(v?' — türk səsi ilə oxunur':'')+'. Ən yaxşı səs üçün Microsoft Edge-də açın.')}catch(e){toast('Səsli oxu bu brauzerdə işləmir.')}}
+function stOf(i){const c=document.querySelector(`.cover[data-page="${i}"]`);return c?c.querySelector('.stage'):null}
+function hasQ(st){return !!(st&&st.querySelector('.quiz,.battle'))}
+function nStates(st){if(!hasQ(st))return 1;return 2+(st.querySelector('.ansb')?1:0)+(st.querySelector('.winov')?1:0)}
+function stIdx(st){if(!hasQ(st))return 0;if(st.classList.contains('solved'))return nStates(st)-1;if(st.classList.contains('win'))return st.querySelector('.ansb')?2:1;if(st.classList.contains('showans'))return 1;return 0}
+function setState(st,k){resetStage(st);if(!hasQ(st))return;const n=nStates(st);const ha=!!st.querySelector('.ansb'),hw=!!st.querySelector('.winov');if(k===n-1){st.classList.add('solved');revealAfter(st,.05)}else if(ha&&k===1){st.classList.add('showans')}else if(hw&&k===(ha?2:1)){st.classList.add('win')}updCount()}
+function screenNo(){let n=0;for(let k=0;k<cur;k++)n+=nStates(stOf(k));return n+1+stIdx(stOf(cur))}
+function totalScreens(){let n=0;document.querySelectorAll('.cover').forEach(c=>n+=nStates(c.querySelector('.stage')));return n}
+function updCount(){const e=document.getElementById('scrno');if(e)e.textContent=screenNo()+' / '+totalScreens()}
+function nextStep(){const st=stOf(cur),k=stIdx(st);if(k<nStates(st)-1){setState(st,k+1);return}if(cur>=P.length-1){go(0);return}go(cur+1)}
+function prevStep(){const st=stOf(cur),k=stIdx(st);if(k>0){setState(st,k-1);return}if(cur>0)go(cur-1)}
+document.querySelectorAll('.cover .open').forEach(b=>b.onclick=nextStep);
+document.querySelectorAll('.cover .back').forEach(b=>b.onclick=prevStep);
+document.querySelectorAll('.wgo').forEach(b=>b.onclick=nextStep);document.querySelectorAll('.wback').forEach(b=>b.onclick=prevStep);
+
+document.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>sayAz(b.dataset.read));
+window.__unused=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Basat and the Lift Below Zero. One rusty lift. Five floors above the ground. Five floors under the ground. One very hungry dog. And a one-eyed giant who stole every number in town.');u.rate=.92;speechSynthesis.speak(u)}catch(e){toast('Read aloud is not available in this browser.')}};
+$('skipBtn').onclick=()=>toast('In the game, this jumps straight to the Algebra Quest levels.');
+$('readBtn').onclick=e=>{reading=!reading;e.currentTarget.setAttribute('aria-pressed',reading);if(reading)speak();else try{speechSynthesis.cancel()}catch(x){}};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextStep()}if(e.key==='ArrowLeft'){e.preventDefault();prevStep()}});
+let sx=null;document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){dx<0?nextStep():prevStep()}sx=null});
+const fromHash=()=>{const k=P.findIndex(p=>'#'+p.id===location.hash);return k<0?0:k};
+window.addEventListener('hashchange',()=>go(fromHash(),false));
+go(fromHash(),false);
+}
+</script>
+</body>
+</html>
