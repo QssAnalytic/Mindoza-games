@@ -9,8 +9,9 @@
   css.textContent =
     "#bbOv{position:fixed;inset:0;z-index:99999;background:#1b1430;display:flex;flex-direction:column}" +
     "#bbOv iframe{flex:1;border:0;width:100%;height:100%;background:#1b1430}" +
-    "#bbX{position:absolute;top:10px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;" +
-    "background:#fff;color:#1b1430;font:700 22px/44px sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}" +
+    "#bbBar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 6px 16px;" +
+    "background:#120c22;color:#fff;font:700 15px/1.2 sans-serif}" +
+    "#bbX{border:0;border-radius:999px;padding:8px 16px;background:#fff;color:#1b1430;font:700 14px sans-serif;cursor:pointer}" +
     ".bbBtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border:0;border-radius:16px;" +
     "cursor:pointer;text-align:left;color:#fff;background:linear-gradient(135deg,#7b3fe4,#e0574f);" +
     "box-shadow:0 6px 18px rgba(123,63,228,.35);font:700 15px/1.25 inherit}" +
@@ -35,7 +36,8 @@
     try { if (typeof closeModal === "function") closeModal(); } catch (e) {}
     var ov = document.createElement("div");
     ov.id = "bbOv";
-    ov.innerHTML = '<button id="bbX" aria-label="Bağla" title="Bağla">✕</button>';
+    ov.innerHTML = '<div id="bbBar"><span>📖 Basat və rəqəmlər · 7-ci sinif riyaziyyat</span>' +
+      '<button id="bbX" type="button">✕ Bağla</button></div>';
     document.body.appendChild(ov);
     var prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
