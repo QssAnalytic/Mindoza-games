@@ -58,7 +58,7 @@
     return $$('#sidenav .mzsb-go').map(function (b) {
       var txt = (b.innerText || '').replace(/\s+/g, ' ').trim();
       var m = txt.match(/^(.*?)\s+(\d+)\/(\d+)/);
-      return { s: b.dataset.s, v: b.dataset.v, name: m ? m[1] : txt, done: m ? +m[2] : 0, total: m ? +m[3] : 0 };
+      var tot = m ? +m[3] : 0; return { s: b.dataset.s, v: b.dataset.v, name: m ? m[1] : txt, done: Math.min(tot, (m ? +m[2] : 0) + extra(b.dataset.s)), total: tot };
     });
   }
   var TOP = {};
@@ -72,7 +72,8 @@
     return list;
   }
   function key(m) { return m.g + ':' + m.i; }
-  function rec(m) { var r = M().m[key(m)]; if (!r) r = M().m[key(m)] = { ok: 0, runs: [] }; return r; }
+  function rec(m) { var r = M().m[key(m)]; if (!r) r = M().m[key(m)] = { ok: 0, runs: [], s: m.s, was: !!m.was }; return r; }
+  function extra(s) { var n = 0, mm = M().m; for (var k in mm) if (mm[k].s === s && !mm[k].was && mm[k].ok >= NEED) n++; return n; }
   function passed(m) { var r = M().m[key(m)]; return m.was || (r && r.ok >= NEED); }
   function states(list) {
     var open = true;
@@ -165,6 +166,7 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
   function segs(d, n) { var h = ''; for (var k = 0; k < n; k++) h += '<i class="' + (k < d ? 'on' : '') + '"></i>'; return '<span class="seg' + (n > 8 ? ' many' : '') + '">' + h + '</span>'; }
   function ord(n) { return n; }
 
+  var RUN = null;
   var root, view = null, curS = null, picked = null, hubGames = [];
   function ensure() {
     if (!$('#mzx-css')) {
@@ -200,6 +202,7 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
   }
 
   async function home() {
+    if (RUN) { settle(); RUN = null; }
     ensure(); view = 'home';
     var subs = subjects();
     var lastS = (M().last && M().last.s) || (subs.filter(function (s) { return s.done > 0 && s.done < s.total; })[0] || subs[0] || {}).s;
@@ -255,21 +258,24 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
     if (b) b.click();
     await wait(900);
   }
-  function hubVisible() { var h = $('#mzx19-hub'); return !!(h && h.offsetParent !== null && getComputedStyle(h).display !== 'none'); }
+  function hubVisible() { var h = $('#mzx19-hub'); if (!h) return false; var cs = getComputedStyle(h), r = h.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; }
   async function harvest(m) {
     var was = M().hubFor;
     if (!(was === key(m) && hubVisible())) { await openMission(m); M().hubFor = key(m); }
     if (!hubVisible()) return [];
     return $$('#mzx19-hub [data-mzx19]').map(function (c) {
+      var nm = c.querySelector('b,strong,h3,h4,.t,.n'), sb = c.querySelector('p,small,.d,.s');
       var lines = (c.innerText || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
       var ic = lines[0] && lines[0].length <= 3 ? lines.shift() : '';
-      return { id: c.dataset.mzx19, name: lines[0] || c.dataset.mzx19, sub: lines[1] || '', ic: ic };
+      var name = nm ? nm.textContent.trim() : (lines[0] || c.dataset.mzx19);
+      var sub = sb ? sb.textContent.trim() : (lines[1] || '');
+      if (/★/.test(sub)) sub = '';
+      return { id: c.dataset.mzx19, name: name, sub: sub, ic: ic };
     });
   }
 
   /* ---------- runs and the 2 x 90% rule ---------- */
-  var RUN = null;
-  function snap() { var o = {}, s = window.S && S.mzstats && S.mzstats.t || {}; for (var k in s) o[k] = { a: s[k].a || 0, c: s[k].c || 0 }; return o; }
+    function snap() { var o = {}, s = window.S && S.mzstats && S.mzstats.t || {}; for (var k in s) o[k] = { a: s[k].a || 0, c: s[k].c || 0 }; return o; }
   function settle() {
     if (!RUN) return;
     var now = snap(), da = 0, dc = 0;
