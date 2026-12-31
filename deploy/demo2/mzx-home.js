@@ -5,7 +5,7 @@
   if (window.__mzx) return;
   window.__mzx = 1;
 
-  var REPO = 'https://raw.githubusercontent.com/QssAnalytic/Mindoza-games/__SHA__/deploy/demo2/mzx-icons/';
+  var REPO = 'https://raw.githubusercontent.com/QssAnalytic/Mindoza-games/01d80699cf2a0c0e7a85a2ac255ccdb5458cf479/deploy/demo2/mzx-icons/';
   var ICON = { Maths: 'abacus', Science: 'magnet', ICT: 'desktop_computer', Physics: 'light_bulb', Chemistry: 'flying_saucer',
     Biology: 'microscope', Spanish: 'shallow_pan_of_food', English: 'open_book', History: 'castle', Geography: 'compass',
     Music: 'guitar', French: 'croissant', German: 'pretzel' };
