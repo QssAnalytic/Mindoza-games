@@ -10,6 +10,8 @@
     Biology: 'microscope', Spanish: 'shallow_pan_of_food', English: 'open_book', History: 'castle', Geography: 'compass',
     Music: 'guitar', French: 'croissant', German: 'pretzel' };
   var MIN_Q = 5, PASS = 0.9, NEED = 2;
+  function gS() { try { return S; } catch (e) { return window.S; } }
+  function gN() { try { return NET; } catch (e) { return window.NET; } }
 
   var T = {
     az: { hi: 'Salam', lessons: 'DƏRSLƏR', today: 'Bu gün hansı fənni davam etdirək?', cont: 'QALDIĞIN YERDƏN DAVAM ET',
@@ -43,12 +45,12 @@
 
   /* ---------- store ---------- */
   function M() {
-    if (!window.S) return { m: {} };
-    if (!S.mzm || S.mzm.v !== 1) S.mzm = { v: 1, m: {}, last: null };
-    return S.mzm;
+    var st = gS(); if (!st) return { m: {} };
+    if (!st.mzm || st.mzm.v !== 1) st.mzm = { v: 1, m: {}, last: null };
+    return st.mzm;
   }
   function persist() {
-    try { if (window.NET && NET.queueSave) NET.queueSave(); } catch (e) {}
+    try { var n = gN(); if (n && n.queueSave) n.queueSave(); } catch (e) {}
     try { localStorage.setItem('mzx_m_v1', JSON.stringify(M())); } catch (e) {}
   }
   function theme() { return localStorage.getItem('mzx_theme') === 'dark' ? 'dark' : 'light'; }
@@ -185,7 +187,7 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
   function header(extra) {
     var tot = subjects().reduce(function (a, s) { return [a[0] + s.done, a[1] + s.total]; }, [0, 0]);
     var nav = [['shop', t('shop')], ['progress', t('prog')], ['friends', t('friends')]];
-    if (window.NET && NET.user && NET.user.admin) nav.push(['admin', t('admin')]);
+    var nu = gN(); if (nu && nu.user && nu.user.admin) nav.push(['admin', t('admin')]);
     return '<div class="hd"><button class="logo" data-x="home" aria-label="Mindoza"><i>M</i><b>Mindoza</b></button>' + (extra || '') +
       '<span class="sp"></span><nav class="links" aria-label="Mindoza">' + nav.map(function (n) { return '<button class="lk" data-nav="' + n[0] + '">' + esc(n[1]) + '</button>'; }).join('') + '</nav>' +
       '<span class="tg" role="group" aria-label="Theme"><button data-th="light" aria-pressed="' + (theme() === 'light') + '">' + t('light') + '</button><button data-th="dark" aria-pressed="' + (theme() === 'dark') + '">' + t('dark') + '</button></span>' +
@@ -212,7 +214,7 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
       var list = TOP[ls.s] || await topics(ls.s), cm = current(list);
       if (cm) bn = '<button class="ban" data-sub="' + esc(ls.s) + '"><img src="' + icon(ls.s) + '" alt=""><span class="tx"><span class="k">' + t('cont') + '</span><span class="h">' + esc(ls.name) + ' · <b>' + t('mission', { n: cm.n + 1 }) + '</b></span><span class="s">' + esc(cm.name) + '</span></span><span class="cta">' + t('go') + '</span></button>';
     }
-    var name = (window.NET && NET.user && (NET.user.name || NET.user.username)) || '';
+    var nn = gN(), name = (nn && nn.user && (nn.user.name || nn.user.username)) || '';
     root.innerHTML = '<div class="w">' + header() + '<div style="display:flex;flex-direction:column;gap:10px"><span class="eb">' + t('lessons') + '</span><h1>' + t('hi') + (name ? ', <b>' + esc(name) + '!</b>' : '!') + '</h1><span class="sub">' + t('today') + '</span></div>' +
       bn + (subs.length ? '<div class="grid">' + subs.map(card).join('') + '</div>' : '<p class="sub">' + t('empty') + '</p>') + '</div>';
     wire();
@@ -222,7 +224,7 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
     ensure(); view = 'subject'; curS = s; if (!keepPick) picked = null;
     var sub = subjects().filter(function (x) { return x.s === s; })[0]; if (!sub) return home();
     var list = await topics(s), st = states(list), cm = current(list);
-    var gr = window.S && S.grade || 7;
+    var gr = (gS() && gS().grade) || 7;
     var grades = [5, 6, 7, 8, 9, 10, 11];
     var hd = header('<button class="pill" data-x="home">' + t('back') + '</button>');
     var stepsH = list.map(function (m, k) { return (k ? '<span class="ln' + (st[k] !== 'lock' ? ' on' : '') + '"></span>' : '') + '<button class="st ' + st[k] + '" data-m="' + k + '" title="' + esc(m.name) + '" aria-label="' + esc((k + 1) + '. ' + m.name) + '">' + (st[k] === 'done' ? '✓' : st[k] === 'lock' ? '🔒︎' : (k + 1)) + '</button>'; }).join('');
@@ -275,7 +277,7 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
   }
 
   /* ---------- runs and the 2 x 90% rule ---------- */
-    function snap() { var o = {}, s = window.S && S.mzstats && S.mzstats.t || {}; for (var k in s) o[k] = { a: s[k].a || 0, c: s[k].c || 0 }; return o; }
+    function snap() { var o = {}, g = gS(), s = (g && g.mzstats && g.mzstats.t) || {}; for (var k in s) o[k] = { a: s[k].a || 0, c: s[k].c || 0 }; return o; }
   function settle() {
     if (!RUN) return;
     var now = snap(), da = 0, dc = 0;
@@ -320,7 +322,7 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
 
   var wasHub = false, lastHome = 0;
   setInterval(function () {
-    if (!window.S || !$('#sidenav .mzsb-go')) return;
+    if (!gS() || !$('#sidenav .mzsb-go')) return;
     var hv = hubVisible();
     if (RUN && hv && !wasHub) { settle(); subject(RUN.s, true); }
     wasHub = hv;
