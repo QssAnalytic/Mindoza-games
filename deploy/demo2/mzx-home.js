@@ -59,7 +59,7 @@
   function subjects() {
     return $$('#sidenav .mzsb-go').map(function (b) {
       var txt = (b.innerText || '').replace(/\s+/g, ' ').trim();
-      var m = txt.match(/^(.*?)\s+(\d+)\/(\d+)/);
+      var m = txt.match(/^(.*?)\s*(\d+)\s*\/\s*(\d+)/);
       var tot = m ? +m[3] : 0; return { s: b.dataset.s, v: b.dataset.v, name: m ? m[1] : txt, done: Math.min(tot, (m ? +m[2] : 0) + extra(b.dataset.s)), total: tot };
     });
   }
