@@ -93,7 +93,7 @@
 body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!important}\
 #mzx{position:fixed;inset:0;z-index:2147482000;overflow:auto;font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}\
 #mzx.light{background:#f2f4f8;color:#0E0D2B}#mzx.dark{background:#0E0D2B;color:#fff}\
-#mzx *{box-sizing:border-box}#mzx button{font-family:inherit;cursor:pointer}\
+#mzx *{box-sizing:border-box}#mzx svg{display:inline-block;flex:none;max-width:none}#mzx small{display:inline}#mzx .gi svg{width:26px;height:26px;color:#fff}#mzx button{font-family:inherit;cursor:pointer}\
 #mzx .w{max-width:1180px;margin:0 auto;padding:28px 32px 64px;display:flex;flex-direction:column;gap:28px}\
 #mzx .hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}\
 #mzx .logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:0}\
@@ -164,11 +164,11 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
 @media (max-width:520px){#mzx .grid{grid-template-columns:1fr}#mzx .w{padding:20px 16px 48px}}\
 @media (prefers-reduced-motion:reduce){#mzx *{transition:none!important}}';
 
-  function star(fill, stroke, s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/></svg>'; }
+  function star(fill, stroke, s) { return '<svg width="' + s + '" height="' + s + '" style="width:' + s + 'px;height:' + s + 'px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/></svg>'; }
   function segs(d, n) { var h = ''; for (var k = 0; k < n; k++) h += '<i class="' + (k < d ? 'on' : '') + '"></i>'; return '<span class="seg' + (n > 8 ? ' many' : '') + '">' + h + '</span>'; }
   function ord(n) { return n; }
 
-  var RUN = null;
+  var RUN = null, EXITING = false;
   var root, view = null, curS = null, picked = null, hubGames = [];
   function ensure() {
     if (!$('#mzx-css')) {
@@ -233,7 +233,7 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
     if (cm) {
       hubGames = await harvest(cm);
       if (hubGames.length) games = '<h2>' + t('pick') + '</h2><div class="gg">' + hubGames.map(function (g) {
-        return '<button class="gc" data-g="' + esc(g.id) + '" aria-pressed="' + (picked === g.id) + '"><span class="gi" aria-hidden="true">' + esc(g.ic || '🎮') + '</span><span class="gt"><b>' + esc(g.name) + '</b><span>' + esc(g.sub || '') + '</span></span>' + (picked === g.id ? '<span class="ck">✓</span>' : '') + '</button>';
+        return '<button class="gc" data-g="' + esc(g.id) + '" aria-pressed="' + (picked === g.id) + '"><span class="gi" aria-hidden="true"' + (g.bg ? ' style="background:' + esc(g.bg) + '"' : '') + '>' + (g.svg || '🎮') + '</span><span class="gt"><b>' + esc(g.name) + '</b><span>' + esc(g.sub || '') + '</span></span>' + (picked === g.id ? '<span class="ck">✓</span>' : '') + '</button>';
       }).join('') + '</div>';
       else games = '<h2>' + t('pick') + '</h2><p class="sub">' + t('open') + '</p>';
     }
@@ -252,27 +252,41 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
     wire();
   }
 
-  /* open the mission's own screen behind our layer and read its game cards */
+  /* open the mission's own screen behind our layer and read its game cards.
+     Game screens are #mzx<N>-hub (mzx19 = KS3 subjects, mzx18 = Maths); cards are .mzx<N>-c buttons. */
+  function vis(h) { var cs = getComputedStyle(h), r = h.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; }
+  function hubs() { return $$('[id^="mzx"][id$="-hub"]').filter(vis); }
+  function hub() { return hubs()[0] || null; }
+  function hubVisible() { return !!hub(); }
+  function cards(h) { return $$('button', h).filter(function (b) { return /\bmzx\d+-c\b/.test(b.className) && !b.hasAttribute('data-a'); }); }
+  async function closeHubs() {
+    var hs = hubs(); if (!hs.length) return;
+    EXITING = true;
+    hs.forEach(function (h) { var x = $('[data-a="exit"]', h); if (x) x.click(); });
+    await wait(450); EXITING = false;
+  }
   async function openMission(m) {
+    await closeHubs();
     var ex = $('#sidenav [data-exp="' + m.s + '"]');
     if (ex && ex.getAttribute('aria-expanded') !== 'true') { ex.click(); await wait(180); }
     var b = $('#sidenav .mzsb-lv[data-g="' + m.g + '"][data-i="' + m.i + '"]');
     if (b) b.click();
-    await wait(900);
+    for (var k = 0; k < 12 && !hubVisible(); k++) await wait(150);
+    await wait(250);
   }
-  function hubVisible() { var h = $('#mzx19-hub'); if (!h) return false; var cs = getComputedStyle(h), r = h.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0; }
   async function harvest(m) {
-    var was = M().hubFor;
-    if (!(was === key(m) && hubVisible())) { await openMission(m); M().hubFor = key(m); }
-    if (!hubVisible()) return [];
-    return $$('#mzx19-hub [data-mzx19]').map(function (c) {
+    if (!(M().hubFor === key(m) && hubVisible())) { await openMission(m); M().hubFor = key(m); }
+    var h = hub(); if (!h) return [];
+    return cards(h).map(function (c, k) {
       var nm = c.querySelector('b,strong,h3,h4,.t,.n'), sb = c.querySelector('p,small,.d,.s');
       var lines = (c.innerText || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-      var ic = lines[0] && lines[0].length <= 3 ? lines.shift() : '';
-      var name = nm ? nm.textContent.trim() : (lines[0] || c.dataset.mzx19);
+      var name = nm ? nm.textContent.trim() : (lines[0] || ('#' + (k + 1)));
       var sub = sb ? sb.textContent.trim() : (lines[1] || '');
       if (/★/.test(sub)) sub = '';
-      return { id: c.dataset.mzx19, name: name, sub: sub, ic: ic };
+      var ico = c.querySelector('svg'), svg = '', bg = '';
+      if (ico) { svg = ico.outerHTML.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+="[^"]*"/gi, ''); bg = getComputedStyle(ico.parentElement).backgroundColor; }
+      var stars = (c.innerText.match(/★/g) || []).length;
+      return { id: h.id + '#' + k, k: k, name: name, sub: sub, svg: svg, bg: bg };
     });
   }
 
@@ -299,7 +313,8 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
     if (!hubVisible() || M().hubFor !== key(cm)) { await openMission(cm); M().hubFor = key(cm); }
     RUN = { m: cm, snap: snap(), s: curS };
     hide();
-    if (picked) { var c = $('#mzx19-hub [data-mzx19="' + picked + '"]'); if (c) c.click(); }
+    var p = hubGames.filter(function (g) { return g.id === picked; })[0], h = hub();
+    if (p && h) { var c = cards(h)[p.k]; if (c) c.click(); }
   }
 
   /* ---------- events ---------- */
@@ -316,8 +331,8 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
 
   /* back from a game or the hub: settle the run and show our screen again */
   document.addEventListener('click', function (e) {
-    var x = e.target.closest && e.target.closest('#mzx19-hub [data-a="exit"]');
-    if (x && RUN) { e.stopPropagation(); e.preventDefault(); settle(); var s = RUN.s; RUN = null; M().hubFor = null; subject(s); }
+    var x = e.target.closest && e.target.closest('[id$="-hub"] [data-a="exit"]');
+    if (x && RUN && !EXITING) { e.stopPropagation(); e.preventDefault(); settle(); var s = RUN.s; RUN = null; M().hubFor = null; subject(s); }
   }, true);
 
   var wasHub = false, lastHome = 0;
