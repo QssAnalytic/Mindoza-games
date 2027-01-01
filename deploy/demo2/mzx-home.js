@@ -258,6 +258,12 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
   function hubs() { return $$('[id^="mzx"][id$="-hub"]').filter(vis); }
   function hub() { return hubs()[0] || null; }
   function hubVisible() { return !!hub(); }
+  function hubOnTop() {
+    var h = hub(); if (!h) return false;
+    var pts = [[0.5, 0.5], [0.3, 0.4], [0.7, 0.6]];
+    for (var k = 0; k < pts.length; k++) { var e = document.elementFromPoint(innerWidth * pts[k][0], innerHeight * pts[k][1]); if (e && h.contains(e)) return true; }
+    return false;
+  }
   function cards(h) { return $$('button', h).filter(function (b) { return /\bmzx\d+-c\b/.test(b.className) && !b.hasAttribute('data-a'); }); }
   async function closeHubs() {
     var hs = hubs(); if (!hs.length) return;
@@ -338,9 +344,11 @@ body.mzx-nonav{padding-left:0!important}body.mzx-nonav #sidenav{display:none!imp
   var wasHub = false, lastHome = 0;
   setInterval(function () {
     if (!gS() || !$('#sidenav .mzsb-go')) return;
-    var hv = hubVisible();
-    if (RUN && hv && !wasHub) { settle(); subject(RUN.s, true); }
-    wasHub = hv;
+    if (RUN && view === null) {
+      var top = hubOnTop();
+      if (top && RUN.played) { settle(); var rs = RUN.s; RUN.played = false; subject(rs, true); }
+      else if (!top) RUN.played = true;
+    }
     var onHome = document.body.classList.contains('ui-home') && !document.body.classList.contains('in-game') && !document.body.classList.contains('ayx-open');
     if (onHome && view === null && Date.now() - lastHome > 600) { lastHome = Date.now(); home(); }
   }, 500);
