@@ -2,8 +2,8 @@
    Loads after the other layers. Reads subjects and topics from the side menu,
    opens topics through it, and reads answers from S.mzstats.t (a = answered, c = correct). */
 (function () {
-  if (window.__mzx) return;
-  window.__mzx = 1;
+  if (window.__mzxHome) return;
+  window.__mzxHome = 1;
 
   var REPO = 'https://raw.githubusercontent.com/QssAnalytic/Mindoza-games/01d80699cf2a0c0e7a85a2ac255ccdb5458cf479/deploy/demo2/mzx-icons/';
   var ICON = { Maths: 'abacus', Science: 'magnet', ICT: 'desktop_computer', Physics: 'light_bulb', Chemistry: 'flying_saucer',
